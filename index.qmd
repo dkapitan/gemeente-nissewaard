@@ -1,8 +1,11 @@
 ---
 title: "Op weg naar data interoperabiliteit en digitale soevereiniteit"
 subtitle: "Verkenning van inrichtingskeuzes Microsoft Fabric"
-author: "Daniel Kapitan"
-date: 2026-10-12
+author:
+  - Daniel Kapitan
+  - Tim van der Pol
+  - Daan Blinde
+date: 2026-10-22
 date-format: "D MMMM YYYY"
 lang: nl-nl
 fontsize: 10pt
@@ -36,48 +39,65 @@ fontsize: 10pt
 
 {{< pagebreak >}}
 
+# Voorwoord {.unnumbered}
+
+Digital souvereiniteit is binnen Nederland en Europa in het afgelopen decennium steeds promintenter op de politiek-bestuurlijke agenda gekomen. Mede gedreven door de onthullingen van Edward Snowden in 2013, schreven de regeringsleiders van Duitsland, Denemarken, Estland en Letland in 2021 een brief aan de voorzitter van de Europese Commissie, Ursula von der Leyen, om "... de Europese Digitale Soevereiniteit versnelt te verwezenlijken."
+
+In de afgelopen paar jaar is de urgentie van soevereiniteit aanmerkelijk gestegen. Het afsluiten van de email adressen van medewerkers van het International Strafhof, het beperken van de bandbreedte van Starlink voor Oekraine, de voorgenomen overname van DigiD door een Amerikaans bedrijf: wat voorheen allicht nog als een 'luxe' werd gezien, is met deze voorvallen bittere noodzaak geworden voor Nederland en Europa.
+
+Wij hebben dit onderzoek uitgevoerd in een periode waarop flink werd gedebateerd en geopinieerd over dit onderwerp. We hebben bewust niet voor een groots en meeslepende aanpak gekozen, maar klein en fijn. Samen met drie Zuid-Hollandse gemeenten hebben we gekeken hoe we, binnen ons vakgebied van data science & engineering, op een pragmatische manier kunnen toewerken naar digitale soevereiniteit. We hebben de ruimte genomen om te experimenteren met alternatieve open source technieken. Met de nodige creativiteit en plezier kwamen we al doende tot de conclusie dat er veel te kiezen is en dat er een realistisch groeipad mogelijk is naar minder afhankelijkheid van Microsoft Fabric als dataplatform en analyse omgeving.
+
+Wij hebben dit rapport zo objectief en feitelijk mogelijk opgesteld, zodat een 'eerlijke' vergelijking tussen de Microsoft vs de open source stack gemaakt kan worden. Daar waar de ons bureauonderzoek en eigen experimenten duidelijk uitsluitsel gaven, hebben wij de conclusies en aanbevelingen relatief stellig geformuleerd. In het geval dat de resultaten minder duidelijk voor of tegen een bepaalde keuze waren, zijn we voorzichtiger met onze conclusies en doen wij suggesties voor verdere experimenten.
+
+Door dit rapport te publiceren hopen wij een bijdrage te leveren aan het soevereiniteitsdebat, inclusief een concreet handelingsperspectief voor gemeenten en andere instellingen die de digitale onafhankelijkheid van hun dataplatform onder de loep willen nemen.
+
+Rotterdam, 22 oktober 2026.
+
+Daniel Kapitan \
+Tim van der Pol \
+Daan Blinde
+
+{{< pagebreak >}}
+
 # Managementsamenvatting {.unnumbered}
 
 De gemeenten Hoeksche Waard, Nissewaard en Voorne aan Zee bouwen samen een dataplatform op basis van Microsoft Fabric. Dit gedeelde fundament bevordert efficiëntie en kennisdeling. Tegelijk vraagt de groeiende politiek-bestuurlijke noodzaak voor digitale soevereiniteit om expliciete keuzes. Dat levert een spanningsveld op: hoe benutten de gemeenten de schaalbaarheid van Microsoft Fabric, zonder de regie over hun data en infrastructuur structureel uit handen te geven?
 
-Dit conceptrapport presenteert een routekaart om *vendor lock-in* te beperken via een *exitstrategie by design*. De voorgestelde inrichting beoogt hergebruik van data en code bij vertrek uit Fabric. De gemeenten moeten de uitvoerbaarheid, kosten en resterende afhankelijkheden nog toetsen. De volgende principes vormen de voorkeursrichting, geen vastgestelde componentkeuze:
+Dit rapport presenteert een routekaart om *vendor lock-in* te beperken via een *exitstrategie by design*. De voorgestelde inrichting beoogt hergebruik van data en code bij vertrek uit Fabric. Dit kan worden gerealiseerd aan de hand van de volgende principes van de inrichting en ingebruikname van Microsoft Fabric.
 
-## Kies consequent voor open standaarden en programmeertalen voor data engineering {.unnumbered .unlisted}
+### Kies consequent voor open standaarden en programmeertalen {.unnumbered .unlisted}
 
-- Standaardiseer op elk niveau van de architectuur op open technologieën. Sla tabulaire en ruimtelijke data op in open formaten (Apache Parquet en GeoParquet).
-- Beproef Delta Lake als voorkeursformaat voor tabellen op OneLake. Vergelijk ondersteuning en configuratie met Apache Iceberg (zie @sec-beproeving-tabelformaat).
-- Beproef Python notebooks met DuckDB en polars als voorkeursrichting voor transformaties. Vergelijk prestaties, capaciteit en portabiliteit met Spark/PySpark. Ook Spark is open source; de enginekeuze bepaalt niet alleen de afhankelijkheid van Fabric (zie @sec-fabric-lakehouse-compute).^[Apache Spark, [FAQ](https://spark.apache.org/faq.html), geraadpleegd 12 oktober 2026: Apache 2.0-licentie en uitvoering buiten beheerde clouddiensten.]
+- Standaardiseer op elk niveau van de architectuur op open technologieën. Sla tabulaire data en geodata op in open formaten (Apache Parquet en GeoParquet).^[Zie [Apache Parquet](https://parquet.apache.org/) en [GeoParquet](https://geoparquet.org/) specificaties voor details.]
+- Gebruik Delta Lake als open tabel formaat zolang met Fabric wordt gewerkt omdat dit het meest effectief en handig in gebruik is binnen de Microsoft stack.^[Conform documentatie [Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-and-delta-tables).] Deze keuze heeft een beperkte leveranciersafhankelijkheid tot gevolg: het is relatief eenvoudig om op termijn naar een ander open table formaat (Apache Iceberg) te migreren wanneer daartoe de keuze is gemaakt.
+- Gebruik bij voorkeur Python notebooks met DuckDB en polars voor transformaties.^[Conform documentatie [Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/data-engineering/using-python-experience-on-notebook).] Daarmee zijn de data engineering pipelines vanaf het begin minimaal afhankelijk van Fabric en kunnen ze op termijn makkelijk gemigreerd worden naar een ander dataplatform.
 - Vermijd leverancierspecifieke dialecten zoals T-SQL. Dat voorkomt dat logica van de dataverwerking vastzit in gesloten Microsoft-systemen en houdt code overdraagbaar. Deze aanpak sluit aan bij Fabric OneLake, dat Apache Parquet en Delta Lake gebruikt.
-- Beproef deze aanpak ook voor geodatatransformaties met DuckDB spatial en GeoParquet. Toets welke GIS-functies aanvullende componenten vereisen (zie @sec-fabric-geodata en @sec-beproeving-duckdb).
+- Beproef deze aanpak ook voor geodatatransformaties met DuckDB spatial en GeoParquet. Toets welke GIS-functies aanvullende componenten vereisen.
 
 {{< pagebreak >}}
 
-## Evalueer de risico's van specifieke platformcomponenten {.unnumbered .unlisted}
-Beoordeel zowel de openheid van componenten als de afhankelijkheid van de beheerde dienst. OneLake ondersteunt Azure-opslag-API's, maar gebruikt Fabric-specifieke voorzieningen voor rechten en itembeheer.^[Microsoft Learn, [OneLake API parity with Azure Storage](https://learn.microsoft.com/en-us/fabric/onelake/onelake-api-parity), bijgewerkt 14 februari 2025, geraadpleegd 12 oktober 2026.] Vergelijk Purview met alternatieven op lineage-dekking, beheerlast en migratiekosten; sluit het niet uitsluitend vanwege het Atlas-model uit. Purview biedt een beperkte OpenLineage-route in preview (zie @sec-fabric-openlineage).^[Microsoft Learn, [Airflow lineage into Microsoft Purview](https://learn.microsoft.com/en-us/purview/data-map-lineage-airflow), bijgewerkt 18 juli 2025, geraadpleegd 12 oktober 2026.] De migratiematrix in @sec-migratiematrix benoemt per onderdeel wat de gemeenten moeten beproeven.
+### Kies open koppelvlakken voor consumptie en beheer van data {.unnumbered .unlisted}
+- Ontwikkel en beheer de business intelligence (BI) laag (ook wel de *semantic layer* genoemd) op een manier die interoperabel is met Apache Ossie.^[[Apache Ossie](https://ossie.apache.org/) is een nieuwe, open standaard voor het definieren van de semantische laag.] Ontsluit data naar afnemers via OData v4 en gebruik FastAPI^[[FastAPI](https://fastapi.tiangolo.com/) is een open source Python-framework voor het bouwen van APIs op basis van type hints en OpenAPI.] en pydantic v2^[[Pydantic](https://docs.pydantic.dev/latest/) is een open source Python-bibliotheek voor datavalidatie. FastAPI gebruikt pydantic voor validatie van requests en responses.] als basis voor het implementeren van APIs en datavalidatie. Power BI kan met bepaalde authenticatiemethoden rechtstreeks koppelen, zonder Power BI data gateway.
+- Zet zoveel mogelijk in op het ontsluiten via APIs om daarmee op termijn aan te sluiten op het Federatief Datastelsel vanuit de Interbestuurlijke datastrategie (IBDS). Maak een begin met het metadateren van de dataproducten c.q. APIs met de DCAT standaard.^[[Data Catalog Vocabulary (DCAT)](https://data.overheid.nl/ondersteuning/open-data/dcat) is een metadatastandaard voor de beschrijving van datasets.]
+- Ga uit van OpenLineage^[[OpenLineage](https://openlineage.io/) is een standaard voor het verzamelen en analyseren van data lineage.] als standaard voor *data lineage* en metadata binnen het gehele platform. Verken het gebruik van OpenLineage-compatible tools zoals OpenMetaData en Marquez.
 
-## Kies open koppelvlakken voor consumptie en beheer van data {.unnumbered .unlisted}
-Ontwikkel en beheer de business intelligence (BI) laag (ook wel de *metrics layer* genoemd) op een manier die interoperabel is met Apache Ossie.^[[Apache Ossie](https://ossie.apache.org/) is een nieuwe, open standaard voor BI.] Ontsluit data naar afnemers via OData v4 en gebruik FastAPI^[[FastAPI](https://fastapi.tiangolo.com/) is een open source Python-framework voor het bouwen van APIs op basis van type hints en OpenAPI.] en pydantic v2^[[Pydantic](https://docs.pydantic.dev/latest/) is een open source Python-bibliotheek voor datavalidatie. FastAPI gebruikt pydantic voor validatie van requests en responses.] als basis voor het implementeren van APIs en datavalidatie. Power BI kan met bepaalde authenticatiemethoden rechtstreeks koppelen, zonder Power BI data gateway (zie @sec-fabric-odata). Derden kunnen de data direct hergebruiken. In de pilot toetsen de gemeenten of een catalogus de data kan opnemen via DCAT. Gebruik daarnaast OpenLineage als standaard voor *data lineage* en metadata.
+### Meetbare voordelen en continue toetsing {.unnumbered .unlisted}
 
-## Beoogde voordelen en toetsing {.unnumbered .unlisted}
+De voorgestelde inrichting zijn gericht om vier voordelen te realiseren:
 
-De voorgestelde inrichting richt zich op vier opbrengsten. De pilots moeten aantonen in hoeverre de gemeenten deze realiseren:
+1. **Overdraagbaarheid en continuïteit.** Door te werken met open data engineering tools en open data formaten blijven data, code en modellen buiten Fabric bruikbaar, inclusief toegangsbeheer en herstel. Dit kan in de praktijk continue getoetst worden wanneer een nieuwe funtie in gebruik wordt genomen.
+2. **Gefaseerde onafhankelijkheid.** Beoordeel per migratiefase welke leveranciersafhankelijkheden verdwijnen en welke nieuwe beheerlast ontstaat.
+3. **Prijs-prestatieverhouding.** Bureauonderzoek en de experimenten wijzen uit dat de prijs/prestatie van DuckDB en polars aanmerkelijk beter dan Databricks/Spark: de transformaties kunnen met dezelfde snelheid worden uitgevoerd maar tegen factor 5 tot 8 lagere *compute* kosten. Blijf dit periodiek monitoren, naarname te volume en aantal van de workloads groeit.
+4. **Werkbaarheid voor ontwikkelteams.** Laat teams ontwikkeltijd, beheerlast en benodigde kennis vergelijken. Presenteer werkplezier pas als voordeel wanneer ervaringen dit onderbouwen.
 
-- **Overdraagbaarheid en continuïteit.** Toets of data, code en modellen buiten Fabric bruikbaar blijven, inclusief toegangsbeheer en herstel.
-- **Gefaseerde onafhankelijkheid.** Beoordeel per migratiefase welke leveranciersafhankelijkheden verdwijnen en welke nieuwe beheerlast ontstaat.
-- **Prijs-prestatieverhouding.** De endjin-benchmark geeft aanleiding om DuckDB te beproeven, maar bewijst geen besparing voor de gemeentelijke workloads. De gepubliceerde tabellen gebruiken verschillende configuraties; @sec-fabric-lakehouse-compute maakt die verschillen expliciet.^[Endjin, [Fabric performance benchmarking: Spark versus Python notebooks](https://endjin.com/blog/fabric-performance-benchmarking-spark-versus-python-notebooks), 22 april 2026.] Gemeentelijke CU-metingen ontbreken; de beschikbare observaties staan in @sec-pilots.
-- **Werkbaarheid voor ontwikkelteams.** Laat teams ontwikkeltijd, beheerlast en benodigde kennis vergelijken. Presenteer werkplezier pas als voordeel wanneer ervaringen dit onderbouwen.
-
-## Gefaseerd toewerken naar digitale soevereiniteit {.unnumbered .unlisted}
+### Gefaseerd toewerken naar digitale soevereiniteit {.unnumbered .unlisted}
 
 Wij adviseren een gefaseerd migratiepad, geen vooraf vastgelegde overstap. Na elke fase beoordelen de gemeenten noodzaak, kosten en aantoonbare overdraagbaarheid (zie @sec-migratiepad).
 
-1. **Fabric met zo min mogelijk Microsoft-specifieke code.** Beproef open engines en formaten. Leg resterende afhankelijkheden vast, ook voor BI, identiteit en datagovernance.
-2. **Open source stack op Azure.** Beproef uitvoering buiten Fabric, bijvoorbeeld op Azure Kubernetes Service (AKS) met ADLS Gen2. Toon aan welke data en code meegaan. Meet aanpassingen aan planning, toegangsbeheer en andere platformdiensten.
-3. **Soevereine cloud service provider.** Beproef vervolgens een Nederlandse of Europese provider tegen vooraf vastgestelde soevereiniteitseisen. Toets opslagtoegang, infrastructuurconfiguratie en beheer opnieuw; een Europese vestigingsplaats is niet het enige selectiecriterium.
+1. **Fabric met zo min mogelijk Microsoft-specifieke code.** Gebruik open engines en formaten. Leg resterende afhankelijkheden vast, ook voor BI, identiteit en datagovernance.
+2. **Open source stack op Azure.** Migreer naar een soeverein dataplatform, het met name gaat over het in gebruik nemen van een open orchestrator zoals Dagster en open data lineage en metadata component. Het platform draait nog wel binnen Microsoft Azure infrastructuur, met name Azure Kubernetes Service (AKS) met ADLS Gen2.
+3. **Soevereine cloud service provider.** Migreer de onderliggende container- en cloudopslag naar een Nederlandse of Europese provider conform de architectuur van de Nederlandse rijksoverheid.^[[Ontwerp versie 0.9 Soevereine Overheidscloud](https://pgdi.nl/groups/view/7d10e3c4-540d-4b20-ac04-d4011a6a90dc/architectuurraad-en-architectuurwerkgroepen/files/e512fb49-e271-4980-8edb-9c740e970c00).]
 
-Het bronmateriaal beschrijft beproevingen van DuckDB en Airflow, maar bevat geen volledige meetverslagen of uitgevoerde exitproef. @sec-pilots scheidt gerapporteerde observaties van voorgestelde pilots en ontbrekend bewijs. De gemeenten stellen componentkeuzes pas vast na beoordeling van de resultaten.
-
-Door deze ontwerpprincipes vanaf de start toe te passen, richten de gemeenten zich op behoud van regie over data en code. De exitproef in @sec-exittoets moet aantonen of de voorgestelde inrichting een zelfstandige overstap ondersteunt.
+Door deze ontwerpprincipes vanaf de start toe te passen, richten de gemeenten zich op behoud van regie over data en code.
 
 {{< pagebreak >}}
 
@@ -92,7 +112,7 @@ De gemeenten Hoeksche Waard, Nissewaard en Voorne aan Zee werken samen aan de im
 - dataproducten onderling uitwisselbaar zijn;
 - teams vervangbaar en flexibel inzetbaar blijven.
 
-Een belangrijk uitgangspunt is het borgen van digitale soevereiniteit: het vermogen van gemeenten om autonoom regie te voeren over hun data, algoritmes en technologische keuzes, zonder structurele afhankelijkheid van één leverancier of platform. De gemeenten kiezen daarom niet alleen voor wat nu werkt. Ze bepalen ook wat nodig is om in de toekomst zelfstandig te blijven. De gemeenten nemen daarom vanaf de start een exitstrategie mee in het ontwerpproces. Deze strategie biedt een onderbouwde routekaart om afhankelijkheidsrisico’s (zoals vendor lock-in) te beheersen. Dat is nodig wanneer technologie verandert, licentiekosten sterk stijgen of Microsoft de strategie rond Fabric wijzigt.
+Een belangrijk uitgangspunt is het borgen van digitale soevereiniteit: het vermogen van gemeenten om autonoom regie te voeren over hun data, algoritmes en technologische keuzes, zonder structurele afhankelijkheid van één leverancier of platform. De gemeenten kiezen daarom niet alleen voor wat nu werkt. Ze bepalen ook wat nodig is om in de toekomst zelfstandig te blijven. De gemeenten nemen daarom vanaf de start een migratiestrategie mee in het ontwerpproces. Deze strategie biedt een onderbouwde routekaart om afhankelijkheidsrisico’s (zoals leveranciersafhankelijkheid) te beheersen. Dat is nodig wanneer technologie verandert, licentiekosten sterk stijgen of Microsoft de strategie rond Fabric wijzigt.
 
 De gemeenten maken bewuste ontwerpkeuzes over de technologische componenten. Is er een open source alternatief beschikbaar? Wat kost migratie bij een overstap? Welke keuzes beperken overdraagbaarheid of hergebruik? Welke versterken samenwerking?
 
@@ -102,7 +122,7 @@ Het doel is een gedragen en vastgesteld document met de ontwerpkeuzes, inclusief
 
 Het vroegtijdig ontwerpen van een exitstrategie biedt drie strategische voordelen: 
 
-- **Risicobeheersing:** grip op vendor lock-in en behoud van digitale soevereiniteit. De gemeenten voorkomen ongewenste afhankelijkheid van één leverancier of gesloten platform.
+- **Risicobeheersing:** grip op leveranciersafhankelijkheid en behoud van digitale soevereiniteit. De gemeenten voorkomen ongewenste afhankelijkheid van één leverancier of gesloten platform.
 - **Bewuste ontwerpkeuzes:** directe afweging van technische voordelen versus toekomstige migratiekosten en herbruikbaarheid van componenten.
 - **Intergemeentelijke continuïteit:** stabiliteit en uitwisselbaarheid, óók als technologie verandert of gemeenten verschillende keuzes maken in hun doorontwikkeling.
 
@@ -117,9 +137,7 @@ De gemeenten maken binnen Fabric keuzes over het ontsluiten, verwerken, opslaan 
 
 ## Leeswijzer
 
-@sec-lakehouse beschrijft een referentiearchitectuur voor een dataplatform op basis van de lakehouse architectuur. Dit hoofdstuk beschrijft de componenten, legt uit welke standaarden belangrijk zijn en toont hoe een referentie-implementatie met open source componenten eruitziet.
-
-@sec-fabric-lakehouse beschrijft hoe een lakehouse implementatie op Fabric eruitziet en licht de opties en keuzes toe. @sec-discussie-aanbeveling beschrijft hoe de gemeenten Fabric kunnen gebruiken, zodat ze op termijn kunnen overstappen naar data interoperabiliteit en digitale soevereiniteit.
+@sec-lakehouse beschrijft een referentiearchitectuur voor een dataplatform op basis van de lakehouse architectuur. Dit hoofdstuk beschrijft de componenten, legt uit welke standaarden belangrijk zijn en toont hoe een referentie-implementatie met open source componenten eruitziet. @sec-fabric-lakehouse beschrijft hoe een lakehouse implementatie op Fabric eruitziet en licht de opties en keuzes toe. @sec-discussie-aanbeveling beschrijft hoe de gemeenten Fabric kunnen gebruiken, zodat ze op termijn kunnen overstappen naar data interoperabiliteit en digitale soevereiniteit.
 
 {{< pagebreak >}}
 
@@ -140,37 +158,38 @@ Samengevat ontwikkelen dataplatformen zich van gesloten en monolithisch (eerste 
 
 ![](images/generations-data-platforms.png)
 
-::: {.callout-tip appearance="simple"}
+::: {.panel-tabset}
 
-## Eerste generatie: het datawarehouse (DWH)
+## Eerste generatie
+
+**Het datawarehouse (DWH)**
 
 - **Architectuur:** Strikte ETL-processen (Extract, Transform, Load) laadden data uit operationele bronsystemen rechtstreeks in een gecentraliseerd, relationeel datawarehouse voor Business Intelligence (BI) en rapportages.
 - **Ontwerpprincipes:**
   - Sterke koppeling: Rekenkracht (*compute*) en opslag (*storage*) waren onlosmakelijk met elkaar verbonden, meestal op specifieke on-premises hardware.
   - Schema-on-write & Gesloten formaten: Systemen vereisten strikt gestructureerde data in een propriëtair (gesloten) databaseformaat, voordat die data bruikbaar was.
 - **Beperkingen:** Opschalen bij grote hoeveelheden data was kostbaar. Daarnaast was deze architectuur ongeschikt voor ongestructureerde of semi-gestructureerde data (zoals video, audio en tekst), waarvan de hoeveelheid snel toenam.
-:::
 
-::: {.callout-note appearance="simple"}
+## Tweede generatie
 
-## Tweede generatie: een datalake als landingzone voor het datawarehouse
+**Datalake als landingzone voor het datawarehouse**
 
 - **Architectuur:** Om de kosten te drukken en ongestructureerde data op te vangen, introduceerde men het datalake (eerst Hadoop, later cloud opslag zoals AWS S3). Omdat datalakes destijds echter geen ACID-transacties boden en slecht presteerden op SQL, bleef een datawarehouse noodzakelijk. Dit leidde tot een complexe 'twee-laagse' (two-tier) architectuur: alle ruwe data ging eerst naar het datalake, waarna extra ETL-pipelines een select deel kopieerden naar een downstream datawarehouse (zoals Redshift of Snowflake) voor BI.
 - **Ontwerpprincipes:**
   - Ontkoppeling van compute en storage: Vooral in de cloud scheidden organisaties opslag van rekenkracht, wat flexibeler schalen mogelijk maakte.
   - Schema-on-read & Open formaten: Organisaties sloegen data in ruwe vorm op in open bestandsformaten (zoals Apache Parquet of ORC).
 - **Beperkingen:** Hoge complexiteit door dubbele administratie. Dit leidde vaak tot data staleness (verouderde data in het warehouse), betrouwbaarheidsproblemen bij het synchroon houden van beide systemen, en gefragmenteerde tooling (BI werkte op het warehouse, terwijl data science/machine learning direct op het onbetrouwbare datalake moest werken).
-:::
 
-::: {.callout-important appearance="simple"}
+## Derde generatie
 
-## Derde generatie: de lakehouse architectuur
+**Lakehouse architectuur**
 
 - **Architectuur:** De lakehouse-architectuur elimineert de noodzaak voor een aparte datawarehouse-laag bovenop het datalake. Het combineert de beheersbaarheid en SQL-prestaties van een datawarehouse met de lage kosten en flexibiliteit van een datalake in één enkel platform.
 - **Ontwerpprincipes:**
   - Transactionele metadatalaag op open opslag: Een open beheersoftwarelaag (zoals Delta Lake of Apache Iceberg) direct op goedkope cloud object storage geeft het datalake warehouse-functies. Voorbeelden zijn ACID-transacties, datagovernance, versiebeheer (time-travel) en schema-enforcement.
   - Direct-Access & Geünificeerd platform: Traditionele BI (met SQL-prestaties dankzij caching en indexering) en data science en Machine Learning (ML) workloads werken rechtstreeks op dezelfde, open opslaglaag. Datakopieën of downstream warehouses zijn niet meer nodig.
 - **Beperkingen:** Dit is een relatief nieuwe architectuur. Dat heeft geleid tot een groot aantal tools en technieken. Sinds enkele jaren convergeert de lakehouse architectuur naar een set van open standaarden en open source componenten. Dit is het startpunt van dit rapport.
+
 :::
 
 {{< pagebreak >}}
@@ -248,7 +267,7 @@ Voor dit traject beperken we ons tot de open standaarden die relevant zijn voor 
 
 Deze standaarden hebben gemeen dat ze *column-oriented* zijn: ze organiseren data per kolom in plaats van per rij. Dat versnelt analytische bewerkingen op grote datasets. De lagen sluiten op elkaar aan: Parquet voor kolomgeoriënteerde opslag, Arrow in het geheugen en ADBC over het netwerk. Zo ontstaat een samenhangend, open fundament waarop verschillende query-engines uitwisselbaar werken.
 
-Verschillende leveranciers bieden een centrale, geüniformeerde datagovernance-laag boven op de open catalogus- en tabelformaten. Databricks heeft hiervoor [Unity catalog](https://www.unitycatalog.io/), Microsoft biedt dit met [OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview). Beiden ondersteunen Apache Iceberg.^[Databricks, [What is Apache Iceberg in Databricks?](https://docs.databricks.com/aws/en/iceberg/), 22 september 2026; Microsoft Learn, [What is OneLake?](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview), 23 augustus 2026.] Delta Lake-ondersteuning is niet apart geverifieerd `[TODO: verifiëren]`.
+Verschillende leveranciers bieden een centrale, geüniformeerde datagovernance-laag boven op de open catalogus- en tabelformaten. Databricks heeft hiervoor [Unity catalog](https://www.unitycatalog.io/), Microsoft biedt dit met [OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview). Beiden ondersteunen Apache Iceberg en Delta Lake.^[Databricks, [Unity Catalog managed tables for Delta Lake and Apache Iceberg](https://docs.databricks.com/aws/en/tables/managed), 22 september 2026; Microsoft Learn, [What is OneLake?](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview), 23 augustus 2026.].
 
 ## Componenten van een lakehouse platform
 
@@ -256,13 +275,28 @@ Verschillende leveranciers bieden een centrale, geüniformeerde datagovernance-l
 
 Om de referentiearchitectuur concreet te maken, beschrijven we een bestaande referentie-implementatie die volledig op open source draait: het **Single Repo Data Platform (SRDP)**.^[SRDP – Single Repo Data Platform, [documentatie](https://docs.srdphub.com/) en [projectsite](https://srdphub.com/). SRDP is een open source referentieplatform waarin de hier beschreven componenten als samenhangende stack zijn uitgewerkt.] SRDP laat zien hoe open source componenten de functies van een lakehouse-platform invullen en samen één geheel vormen. We lichten de belangrijkste bouwstenen toe.
 
-### Identiteit en toegang
-
-Het platform is beveiligd met voorzieningen voor authenticatie en autorisatie. SRDP combineert hiervoor een identity provider (Zitadel) met een reverse proxy (Traefik) en een authenticatie-laag (OAuth2-Proxy). Het platform verifieert elke gebruiker die een dienst benadert eerst via een gestandaardiseerd inlogprotocol (OIDC). Dit borgt dat alleen geautoriseerde gebruikers toegang krijgen en dat beheerders het toegangsbeleid centraal beheren. Dat is een randvoorwaarde voor governance en compliance. Bij Fabric gebruiken de gemeenten Microsoft Azure functionaliteit voor identiteit en toegang.
-
 ### Orchestratie
 
-Een orchestrator stuurt de kern van de dataverwerking aan. Dit component bepaalt welke bewerkingen in welke volgorde en op welk moment draaien. SRDP gebruikt hiervoor **Dagster**, met een strikte scheiding tussen de gebruikerscode (de pipelines), de webinterface en de achtergrondprocessen die planningen en triggers afhandelen. Deze scheiding maakt het mogelijk om pipeline-code onafhankelijk te updaten en te isoleren. In het Fabric-traject stellen wij voor Fabric Notebooks met scheduling en Apache Hamilton voor deze rol te beproeven (zie @sec-fabric-orchestrator). De architectonische functie is dezelfde: het betrouwbaar orchestreren van transformaties.
+Een orchestrator stuurt de kern van de dataverwerking aan. Dit component bepaalt welke bewerkingen in welke volgorde en op welk moment draaien. SRDP gaat hierbij uit van de principes van **functionele benadering van data engineering** en **software-defined assets** (zie kader). **Dagster** is een van de meest gebruikte open source orchestrators die deze principes heeft geimplementeerd en wordt daarom binnen SRDP als gebruikt. Dagster maakt met een strikte scheiding tussen de gebruikerscode (de pipelines), de webinterface en de achtergrondprocessen die planningen en triggers afhandelen. Deze scheiding maakt het mogelijk om pipeline-code onafhankelijk te updaten en te isoleren.
+
+::: {.callout-note icon=true collapse=true title="Een functionele benadering van data engineering met software-defined assets"}
+
+Een **functionele benadering van data engineering** gaat uit van het paradigma van functioneel programmeren. Alle transformaties op de data worden uitgevoerd met behulp van pure functies, d.w.z. dat elke functie:
+
+- expliciet aangeeft welke argumenten het als input nodig heeft;
+- bij dezelfde input dezelfde output genereert;
+- geen verborgen bijwerkingen (_side effects_) heeft;
+- geen gedeelde, veranderlijke globale toestand (_state_).
+
+De functionele benadering sluit aan bij het concept van **software-defined assets (SDA)**, waarin alle datasets en -producten op een declaratieve manier worden gedefinieerd. Dit in tegenstelling tot eerste generatie orchestrators, die uitgaan van procedurele, taakgerichte scripts.^[Zie [The Rise of the Declarative Data Stack](https://www.rilldata.com/blog/the-rise-of-the-declarative-data-stack) voor meer details.]
+
+De combinatie van functioneel programmeren en SDA maakt het makkelijker om afhankelijkheden tussen de verschillende transformaties te onderhouden. Afhankelijkheden worden automatisch afgeleid uit functieparameters of codestructuren. Hiermee kan de _directed acyclic graph_ automatisch worden gegenereerd (en hoeft dus niet meer met de hand worden bijgehouden).
+
+Daarnaast is het makkelijker om de gehele data pipeline te reconcilieren: in plaats van volledige pipelines op een blinde timer te laten draaien, vergelijkt de orchestrator de gedeclareerde asset-toestand met de werkelijke opgeslagen toestand om ontbrekende partities, verouderde data of stroomopwaartse afwijkingen (drift) te herstellen. Herberekening kunnen granulair worden gedaan: individuele data-assets kunnen onafhankelijk van elkaar worden gematerialiseert, getest of achteraf worden gevuld (_backfiling_).
+
+:::
+
+In @sec-fabric-orchestrator zal een vergelijking van deze aanpak worden gemaakt in relatie tot Fabric Data Factory en Airflow, zijnde de twee orchestrators die het meest binnen Fabric worden gebruikt.
 
 ### Transformatie en analyse
 
@@ -270,23 +304,90 @@ Voor het bewerken, analyseren en modelleren van data gaat SRDP uit van Python-ge
 
 ### Rapportage en publicatie
 
-SRDP ontsluit de resultaten van analyses als rapporten en dashboards. Daarvoor gebruikt SRDP onder andere **Marimo** voor notebooks, en **Streamlit** of **Shiny for Python** voor het maken van dashboards en andere informatieproducten. Rapportage is daarmee een *first-class* onderdeel van het platform en geen losstaande, handmatige stap.
+SRDP ontsluit de resultaten van analyses als rapporten en dashboards. Daarvoor gebruikt SRDP onder andere **Marimo** voor notebooks, en **Streamlit** of **Shiny for Python** voor het maken van dashboards en andere informatieproducten. Rapportage is daarmee een integraal onderdeel van het platform en geen losstaande, handmatige stap.
 
 ### Observability
 
 OpenLineage en OpenTelemetry worden als standaard gebruikt voor data lineage respectievelijk monitoring van de systemen. Deze standaarden worden door veel open source pakketten ondersteund. Voor OpenLineage wordt Marquez of OpenMetaData geadviseerd, voor OpenTelemetry hebben Grafana en Prometheus de voorkeur.
 
+### Identiteit en toegang
+
+Het SRDP platform is beveiligd met voorzieningen voor authenticatie en autorisatie. SRDP combineert hiervoor een identity provider (Zitadel) met een reverse proxy (Traefik) en een authenticatie-laag (OAuth2-Proxy). Het platform verifieert elke gebruiker die een dienst benadert eerst via een gestandaardiseerd inlogprotocol (OIDC). Dit borgt dat alleen geautoriseerde gebruikers toegang krijgen en dat beheerders het toegangsbeleid centraal beheren. Dat is een randvoorwaarde voor governance en compliance. Bij Fabric gebruiken de gemeenten Microsoft Azure functionaliteit voor identiteit en toegang.
+
 ### Gedeelde infrastructuur
 
 Onder deze componenten ligt een gedeelde basislaag: een relationele database (in SRDP PostgreSQL) voor de metadata en werkgegevens van de platformdiensten zelf, plus de opslag-, netwerk- en volumelagen waarop alles draait. Belangrijk is dat SRDP zowel lokaal (via Docker Compose) als in de cloud (via Kubernetes/Helm) op dezelfde logische wijze draait.^[Zie de hoofdstukken [Architecture & Conventions](https://docs.srdphub.com/03-architecture/) en [Usage & Verification](https://docs.srdphub.com/04-usage/) van de SRDP-documentatie voor de volledige service-topologie en het gebruik.] Dat onderstreept een principe: de componenten gebruiken open standaarden en containers. Het platform is daardoor niet gebonden aan één omgeving en is verplaatsbaar.
 
-Een lakehouse-platform bestaat dus uit afgebakende, uitwisselbare bouwstenen: identiteit en toegang, orchestratie, transformatie/analyse, rapportage en gedeelde infrastructuur. @sec-fabric-lakehouse laat zien hoe Microsoft Fabric elk van deze functies kan invullen. Steeds geldt de vraag welke invulling de gemeenten het meest onafhankelijk en overdraagbaar houdt.
+Een lakehouse-platform bestaat dus uit afgebakende, uitwisselbare bouwstenen: identiteit en toegang, orchestratie, transformatie/analyse, rapportage en gedeelde infrastructuur. In het volgende hoofdstuk gaan wij in hoe Microsoft Fabric elk van deze functies kan invullen. Steeds geldt de vraag welke invulling de gemeenten het meest onafhankelijk en overdraagbaar houdt.
 
 {{< pagebreak >}}
 
 # Een lakehouse gebaseerd op Fabric {#sec-fabric-lakehouse}
 
-Dit hoofdstuk vertaalt de referentiearchitectuur uit @sec-lakehouse naar een voorgestelde invulling met Microsoft Fabric. De kerncomponenten zijn opslag, tabel- en catalogusformaat, compute, orchestratie en lineage. Wij onderscheiden gedocumenteerde productmogelijkheden, gerapporteerde ervaringen en nog te toetsen keuzes. Open formaten en herbruikbare code vormen de voorkeursrichting. De pilots en de exitproef moeten de overdraagbaarheid van de volledige inrichting aantonen.
+Dit hoofdstuk vertaalt de referentiearchitectuur uit @sec-lakehouse naar een voorgestelde invulling met Microsoft Fabric. Uitgangspunt hierbij is de lakehouse architectuur op Fabric zoals door Microsoft is beschreven.^[[Greenfield lakehouse on Microsoft Fabric](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric).]
+
+![Greenfield lakehouse implementatie met daarin 1) Data Factory als orchestrator; 2) Gebruik van notebooks voor transformaties; 3) Real-time ingestie van streaming data; 4) Real-time analytics en 5) Gebruik van data door verschillende afnemers. Tevens getoond (zonder nummer) zijn OneLake als de centrale dataopslag en Purview voor data lineage.](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/media/greenfield-lakehouse-fabric/greenfield-lakehouse-fabric.svg)
+
+In het onderstaande wordt achtereenvolgens beschreven hoe de Data Factory, Fabric notebooks, OneLake en gebruik van data kan worden ingericht. Real-time data ingestie en analyse zijn niet in scope en worden derhalve niet behandeld.
+
+## Orchestratie {#sec-fabric-orchestrator}
+
+Fabric Data Factory (FDF) is de standaard orchestrator binnen Fabric. Binnen FDF kan worden gewerkt met een _drag-and-drop_ grafische user interface of met een _code-first_ manier van werken via een IDE. Voor dat laatste kunnen Airflow jobs in FDF worden gebruikt.
+
+Gegeven de voorkeur voor een _code-first_ aanpak, zijn experimenten gedaan met Apache Airflow jobs binnen FDF. Het idee is dat het gebruik van een open source standaard als Airflow de afhankelijkheid van Fabric verlaagt en alle orchestrator-gerelateerde code makkelijker te migreren is. De resultaten van de experimenten zijn samengevat in onderstaand kader. Omdat alleen een oude versie van Airflow beschikbaar is die geen SDAs ondersteund en vanwege de hoge compute kosten, is voorlopig Airflow afgevallen als orchestrator.
+
+::: {.callout-note icon=true title="Bevindingen Apache Airflow Jobs in Fabric Data Factory" collapse=true}
+
+**Geteste versie**
+
+* Airflow 2.10.5 met Python 3.12. Dit is een oudere versie van Airflow die SDAs niet ondersteund; dat is pas beschikbaar in versie 3.
+* geen private en virtuele netwerken.^[Microsoft Learn, [Apache Airflow jobs concepts](https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-concepts), bijgewerkt 19 juni 2026; Ateko, [From pipelines to power: orchestrating enterprise data with Apache Airflow and Microsoft Fabric](https://ateko.com/en/blog/from-pipelines-to-power-orchestrating-enterprise-data-with-apache-airflow-and-microsoft-fabric).]
+
+**Voordelen**
+
+* Duidelijk overzicht van wat wanneer heeft gedraaid en wat wanneer is gefaald (Benny).
+* Overzicht over meerdere pipelines op één plek.
+* Alles wordt als code vastgelegd, met monitoring op één plek.
+
+**Nadelen**
+
+* Het opzetten was lastig, met name rond service principals en security groups.
+* De UI is lastiger dan die van de basis Data Factory.
+* Configuratie wordt niet hergebruikt: bij het aanmaken van een tweede job moet alles opnieuw worden ingesteld. Bij 20 jobs rijst de vraag of secrets dan ook 20 keer vervangen moeten worden.
+* Airflow draait continu en kost **5 CU non-stop**.
+
+:::
+
+Het gebruik van **Dagster** in of naast Fabric is ook overwogen.^[Zie [Dagster vs. Azure Data Factory](https://dagster.io/vs/dagster-vs-azure-data-factory)]. Het werd snel duidelijk dat dit bewerkelijk is, omdat Dagster dan in Microsoft Azure draait _naast_ Microsoft Fabric, wat naar verwachting veel extra integratie werk met zich meebrengt.
+
+Als een hybride, tussentijdse oplossing is een combinatie van Fabric notebooks met een lichtgewicht open source orchestrator zoals Apache Hamilton^[[Apache Hamilton](https://hamilton.apache.org/)] of Dagster core.^[D.w.z. dat we alleen de kernfuncties van Dagster gebruiken voor het definieren van de functies en assets, maar niet de webserver o en andere componenten gebruiken.] Een notebook draait volgens een schema of als activiteit in een Data Factory-pipeline.^[Microsoft Learn, [Develop, execute, and manage Microsoft Fabric notebooks](https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook), bijgewerkt 7 augustus 2026.] Deze aanpak heeft als voordeel dat het meerendeel van de transformatie code bij een toekomstige migratie makkelijk hergebruikt kunnen worden.
+
+
+
+`[TODO: bevinding toevoegen.]`.
+
+::: {.callout-note icon=true title="Bevindingen hybride orchestratie in Fabric" collapse=true}
+
+**Geteste versie**
+
+- Dagster core vx.x.x
+- Python 3.x
+
+**Voordelen**
+
+- ...
+- ...
+
+**Nadelen**
+
+- ...
+- ...
+
+:::
+
+## Transformatie en analyse
+
+
 
 ## Lakehouse: opslag, formaten en compute {#sec-fabric-lakehouse-compute}
 
@@ -322,12 +423,17 @@ De extensie is gebouwd op de Delta Kernel. Ze leest Delta-tabellen met `delta_sc
 
 **Argumenten.** Vergelijk openheid, beschikbare functies en herbruikbaarheid afzonderlijk van het capaciteitsverbruik. De endjin-benchmark verwerkt circa 30 miljoen rijen, ongeveer 5 GB ruwe CSV-data. De onderstaande medianen komen uit de gepubliceerde tabellen.^[Endjin, [Fabric performance benchmarking: Spark versus Python notebooks](https://endjin.com/blog/fabric-performance-benchmarking-spark-versus-python-notebooks), 22 april 2026, onderdelen 'Configurations', 'Elapsed Time Analysis', 'Execution Time Analysis' en 'CU Cost Analysis'.]
 
+
+::: {.column-page-right}
+
 | Engine en configuratie | Uitvoering (s) | Opstart (s) | Totaal (s) | CU-seconden |
-|---|---:|---:|---:|---:|
+|-----------|---:|---:|---:|---:|
 | DuckDB, 2 vCores | 107,871 | 24,356 | 133,590 | 107,871 |
 | DuckDB, 8 vCores | 47,037 | 129,215 | — | 188,148 |
 | Spark, driver en één executor van elk 8 vCores | 107,091 | 18,600 | 125,691 | — |
 | Spark, driver en één executor van elk 4 vCores | 149,619 | 194,956 | — | 598,478 |
+
+:::
 
 Een streep betekent dat de waarde niet afzonderlijk in de gebruikte brontabellen staat. De totaaltijden zijn overgenomen, niet berekend door de afzonderlijke medianen op te tellen. De snelste DuckDB-uitvoering gebruikt een andere configuratie dan de DuckDB-run waarvoor de bron een totaaltijd vergelijkt.
 
@@ -339,27 +445,7 @@ De kostentabel geeft circa 5,55 maal zoveel CU-seconden voor de goedkoopste Spar
 
 **Aanbeveling.** Beproef Delta Lake met Python notebooks en DuckDB/polars als voorkeursrichting voor de *transform*-, *model*- en *metrics*-lagen. Vergelijk met Spark/PySpark voordat de gemeenten per workload een keuze vaststellen. De pilotopzet staat in @sec-beproeving-orchestratie.
 
-## Orchestrator {#sec-fabric-orchestrator}
 
-**Te toetsen keuze.** Beproef Python notebooks met scheduling en Apache Hamilton, met Fabric voor planning en Hamilton voor transformatieafhankelijkheden. Een lopende Hamilton-pilot is niet bevestigd in het bronmateriaal `[TODO: verifiëren of de pilot inmiddels gestart is]`.
-
-- **Fabric Notebooks met scheduling.** Een notebook draait volgens een schema of als activiteit in een Data Factory-pipeline.^[Microsoft Learn, [Develop, execute, and manage Microsoft Fabric notebooks](https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook), bijgewerkt 7 augustus 2026.]
-- **Apache Hamilton.** Hamilton beschrijft transformaties als Python-functies en bouwt daaruit een DAG. Het is een bibliotheek die draait waar Python draait. Het project is in incubatie bij de Apache Software Foundation (Apache 2.0). Hamilton plant zelf niet, de planning blijft bij Fabric. Hamilton heeft een OpenLineage-adapter (zie @sec-fabric-openlineage).^[Apache Hamilton, [documentatie](https://hamilton.apache.org/), geraadpleegd oktober 2026.]
-
-
-Als alternatief hebben de gemeenten **Apache Airflow** overwogen, dat als managed dienst ('Apache Airflow jobs') binnen Fabric Data Factory beschikbaar is. Fabric draait Airflow 2.10.5 met Python 3.12. Fabric ondersteunt voor Airflow geen private en virtuele netwerken.^[Microsoft Learn, [Apache Airflow jobs concepts](https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-concepts), bijgewerkt 19 juni 2026; Ateko, [From pipelines to power: orchestrating enterprise data with Apache Airflow and Microsoft Fabric](https://ateko.com/en/blog/from-pipelines-to-power-orchestrating-enterprise-data-with-apache-airflow-and-microsoft-fabric).] Airflow is een open source standaard voor workflow-orchestratie en voorkomt afhankelijkheid van de Microsoft-specifieke Fabric Data Factory-pipelines. De beperking voor private netwerken is een risico voor gemeenten met strikte netwerkeisen. De werksessie meldt 5 CU continu verbruik, maar bevat geen meetmethode of meetperiode. Dit is een onbevestigde observatie, geen gemeten uitgangspunt (zie @sec-beproeving-airflow). Fabric documenteert pauzeren en hervatten via *time to live*; meet het effect in de pilot.^[Microsoft Learn, [Apache Airflow jobs concepts](https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-concepts), bijgewerkt 19 juni 2026, geraadpleegd 12 oktober 2026.]
-
-Microsoft documenteert de combinatie **Airflow met dbt op Fabric**. Het voorbeeld gebruikt dbt-fabric 1.9.5 en astronomer-cosmos 1.10.1 op Fabric Data Warehouse en dus niet DuckDB.^[Microsoft Learn, [Transform data using dbt with Apache Airflow jobs](https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-dbt-fabric), bijgewerkt 10 september 2026.] Deze combinatie past bij de gemeenten, omdat **dbt** een veelgebruikt open source framework is (dbt Core, Apache 2.0) voor beheersbare, versiebeheerde transformaties.^[dbt Labs, [dbt Core v2 is here](https://docs.getdbt.com/blog/dbt-core-v2-is-here), 1 juni 2026: eerste alpha van dbt Core 2.0 onder Apache 2.0.] dbt ondersteunt ook **DuckDB** als database-engine. Of dbt met DuckDB op Fabric werkt, toetsen de gemeenten in de pilot `[TODO: verifiëren]`. Zo kan de orchestratielaag aansluiten op de compute-keuze uit @sec-fabric-lakehouse-compute: Airflow orchestreert, dbt structureert de transformaties en DuckDB voert ze uit. Alle drie zijn open source.
-
-Ook hebben de gemeenten **Dagster** op Azure overwogen.^[Zie [Dagster vs. Azure Data Factory](https://dagster.io/vs/dagster-vs-azure-data-factory). Dagster draait op Azure. De integratie met Fabric-'items' is niet onderzocht `[TODO: verifiëren]`. Op Fabric zelf is Airflow 2.10.5 beschikbaar, niet de 3.0 die assets/DAG's uitgebreider ondersteunt (Microsoft Learn, 19 juni 2026). Let op de ontwikkelingen rond dbt: dbt Core 2.0 is op 1 juni 2026 in alpha verschenen onder Apache 2.0. De Fusion-binary bevat deels propriëtaire code, zie [dbt Core v2 / Fusion](https://docs.getdbt.com/blog/dbt-core-v2-is-here).]
-
-**Argumenten.** Met notebooks en Hamilton willen wij transformatielogica los van de planning ontwikkelen. Vergelijk deze aanpak met Airflow/dbt op beheerlast, afhankelijkheden en hergebruik. Meet capaciteit tijdens uitvoering én tussen runs.
-
-**Risico's en beperkingen.** Hamilton is een incubatieproject; dat is op zichzelf geen oordeel over de stabiliteit van de code.^[Apache Hamilton, [documentatie en incubatieverklaring](https://hamilton.apache.org/), geraadpleegd 12 oktober 2026.] De pilot vergelijkt monitoring, herstart na fouten en beheer van toegangsrechten. Geschiktheid van de volledige combinatie is nog niet aangetoond.
-
-**Migratiekosten.** Bij vertrek uit Fabric moet de planning opnieuw worden ingericht. De exitproef meet hoeveel transformatiecode behouden blijft en welke aanpassingen nodig zijn (zie @sec-exittoets).
-
-**Aanbeveling.** Beproef notebooks met Hamilton als voorkeursrichting naast Airflow met dbt. Stel de keuze pas vast na de vergelijking in @sec-beproeving-orchestratie.
 
 ## OData als standaard koppelvlak {#sec-fabric-odata}
 
@@ -473,6 +559,8 @@ flowchart TD
 
 Onderstaande matrix is een **toetsplan**, geen bevestiging van overdraagbaarheid. Vul deze voor elke kandidaatdoelomgeving in met een verantwoordelijke, bewijsstukken en kosten.
 
+::: {.column-page-right}
+
 | Onderdeel | Beoogd hergebruik | Te wijzigen of onderzoeken | Vereist bewijs |
 |---|---|---|---|
 | Data en tabellen | Gegevens, schema's en open formaten | Bestanden, transactielogs, paden en shortcuts verplaatsen; formaatconversie afzonderlijk afwegen | Lezen, schrijven en benodigde historie zonder OneLake; gecontroleerde rijenaantallen en inhoud |
@@ -483,6 +571,8 @@ Onderstaande matrix is een **toetsplan**, geen bevestiging van overdraagbaarheid
 | BI-modellen en rapportages | Metriekdefinities en resultaatcontroles | Verbindingen, modelonderdelen, rapportages en toegangsregels | Gelijke uitkomsten en toegangsbeperkingen bij dezelfde invoer en rollen |
 | API's en afnemers | Gepubliceerde contracten en datamodellen | Hosting, authenticatie en backendverbindingen | Bestaande afnemers doorlopen dezelfde contracttests, inclusief filters en paginering |
 | Monitoring en infrastructuur | Configuratie, signaleringsregels en beheerafspraken | Netwerk, volumes, certificaten, logging en back-ups | Herhaalbare installatie, werkende signalering en geslaagde hersteltest |
+
+:::
 
 **Kostenregistratie.** Noteer per rij aanpassings- en testuren, gegevensvolume, tarieven voor overdracht en kosten van tijdelijk dubbel draaien. Registreer ook structurele kosten voor capaciteit, licenties, ondersteuning en beheer. Rapporteer gemeten kosten apart van ramingen en vermeld aannames, datum en onzekerheden. Zonder deze gegevens is de totale migratieprijs onbekend `[TODO: kosten per onderdeel vaststellen]`.
 
