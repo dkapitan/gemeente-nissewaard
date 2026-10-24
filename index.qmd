@@ -142,7 +142,7 @@ De gemeenten maken binnen Fabric keuzes over het ontsluiten, verwerken, opslaan 
 {{< pagebreak >}}
 
 
-# Een lakehouse referentiearchitectuur {#sec-lakehouse}
+# Lakehouse referentiearchitectuur {#sec-lakehouse}
 
 ## De evolutie van dataplatformen
 
@@ -300,15 +300,20 @@ In @sec-fabric-orchestrator zal een vergelijking van deze aanpak worden gemaakt 
 
 ### Transformatie en analyse
 
-Voor het bewerken, analyseren en modelleren van data gaat SRDP uit van Python-gebaseerde datapipelines. Hierin komen de open reken-engines uit @sec-lakehouse samen: Python-code voert transformaties uit met engines als DuckDB en polars, rechtstreeks op de open opslaglaag. DuckLake is de geprefereerde lakehouse component, omdat het gebruik maakt van een transactionele database voor de catalogus en daarmee makkelijker is te implementeren in vergelijking tot Apache Iceberg of Delta Lake.
+Voor het bewerken, analyseren en modelleren van data gaat SRDP uit van Python-gebaseerde datapipelines. Hierin komen de open reken-engines uit @sec-lakehouse samen: Python-code voert transformaties uit met engines als DuckDB en polars, rechtstreeks op de open opslaglaag.
 
-### Rapportage en publicatie
+### Opslag en catalogus
 
-SRDP ontsluit de resultaten van analyses als rapporten en dashboards. Daarvoor gebruikt SRDP onder andere **Marimo** voor notebooks, en **Streamlit** of **Shiny for Python** voor het maken van dashboards en andere informatieproducten. Rapportage is daarmee een integraal onderdeel van het platform en geen losstaande, handmatige stap.
+DuckLake is de geprefereerde lakehouse component, omdat het gebruik maakt van een transactionele database voor de catalogus en daarmee makkelijker is te implementeren in vergelijking tot Apache Iceberg of Delta Lake.
 
-### Observability
+### Publicatie en gebruik
 
-OpenLineage en OpenTelemetry worden als standaard gebruikt voor data lineage respectievelijk monitoring van de systemen. Deze standaarden worden door veel open source pakketten ondersteund. Voor OpenLineage wordt Marquez of OpenMetaData geadviseerd, voor OpenTelemetry hebben Grafana en Prometheus de voorkeur.
+SRDP ontsluit de resultaten van analyses als rapporten en dashboards. Daarvoor gebruikt SRDP onder andere **Marimo** voor notebooks, en **Streamlit** of **Shiny for Python** voor het maken van dashboards en andere informatieproducten. Rapportage is daarmee een integraal onderdeel van het platform en geen losstaande, handmatige stap. Om de toegang tot het lakehouse te standaardiseren, gaat SRDP uit van gestandaardiseerde REST APIs. Nu zijn er verschillende soorten APIs, afhankelijk van de context, domein of industrie zijn hiervoor vaak standaarden afgesproken. Een veelgebruikte API is **OData v4**: OData (Open Data Protocol) is een open protocol voor het bouwen en gebruiken van REST-API's voor secundair gebruik. OASIS heeft het gestandaardiseerd, en het is goedgekeurd als ISO/IEC-standaard.^[[OData.org](https://www.odata.org/).] Het definieert uniform en leverancieronafhankelijk hoe afnemers data opvragen, filteren, pagineren en van metadata voorzien en wordt onder meer gebruikt door het CBS. Aanvullend hierop is de DCAT^[[Data Catalog Vocabulary (DCAT)](https://data.overheid.nl/ondersteuning/open-data/dcat)] de belangrijkste metadatastandaard om datasets en de (OData-)API te beschrijven en vindbaar te maken.
+
+
+### Data lineage en observability
+
+OpenLineage en OpenTelemetry worden als standaard gebruikt voor data lineage respectievelijk monitoring van de systemen (_observability_). Deze standaarden worden door veel open source pakketten ondersteund. Voor OpenLineage wordt Marquez of OpenMetaData geadviseerd, voor OpenTelemetry hebben Grafana en Prometheus de voorkeur.
 
 ### Identiteit en toegang
 
@@ -322,13 +327,13 @@ Een lakehouse-platform bestaat dus uit afgebakende, uitwisselbare bouwstenen: id
 
 {{< pagebreak >}}
 
-# Een lakehouse gebaseerd op Fabric {#sec-fabric-lakehouse}
+# Lakehouse in Fabric {#sec-fabric-lakehouse}
 
 Dit hoofdstuk vertaalt de referentiearchitectuur uit @sec-lakehouse naar een voorgestelde invulling met Microsoft Fabric. Uitgangspunt hierbij is de lakehouse architectuur op Fabric zoals door Microsoft is beschreven.^[[Greenfield lakehouse on Microsoft Fabric](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric).]
 
-![Greenfield lakehouse implementatie met daarin 1) Data Factory als orchestrator; 2) Gebruik van notebooks voor transformaties; 3) Real-time ingestie van streaming data; 4) Real-time analytics en 5) Gebruik van data door verschillende afnemers. Tevens getoond (zonder nummer) zijn OneLake als de centrale dataopslag en Purview voor data lineage.](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/media/greenfield-lakehouse-fabric/greenfield-lakehouse-fabric.svg)
+![Greenfield lakehouse implementatie met daarin 1) Data Factory als orchestrator; 2) Gebruik van notebooks voor transformaties; 3) Real-time ingestie van streaming data; 4) Real-time analytics en 5) Publicatie en gebruik van data door verschillende afnemers. Tevens getoond (zonder nummer) zijn OneLake als de centrale dataopslag en Purview voor data lineage.](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/media/greenfield-lakehouse-fabric/greenfield-lakehouse-fabric.svg)
 
-In het onderstaande wordt achtereenvolgens beschreven hoe de Data Factory, Fabric notebooks, OneLake en gebruik van data kan worden ingericht. Real-time data ingestie en analyse zijn niet in scope en worden derhalve niet behandeld.
+In het onderstaande wordt achtereenvolgens beschreven hoe de Data Factory, Fabric notebooks, OneLake en publicatie van data kan worden ingericht. Real-time data ingestie en analyse zijn niet in scope en worden derhalve niet behandeld.
 
 ## Orchestratie {#sec-fabric-orchestrator}
 
@@ -358,7 +363,7 @@ Gegeven de voorkeur voor een _code-first_ aanpak, zijn experimenten gedaan met A
 
 :::
 
-Het gebruik van **Dagster** in of naast Fabric is ook overwogen.^[Zie [Dagster vs. Azure Data Factory](https://dagster.io/vs/dagster-vs-azure-data-factory)]. Het werd snel duidelijk dat dit bewerkelijk is, omdat Dagster dan in Microsoft Azure draait _naast_ Microsoft Fabric, wat naar verwachting veel extra integratie werk met zich meebrengt.
+Het gebruik van **Dagster** met Fabric is ook overwogen.^[Zie [Dagster vs. Azure Data Factory](https://dagster.io/vs/dagster-vs-azure-data-factory)] Het werd snel duidelijk dat dit bewerkelijk is, omdat Dagster dan in Microsoft Azure draait _naast_ Microsoft Fabric, wat naar verwachting veel extra integratie werk met zich meebrengt.
 
 Als een hybride, tussentijdse oplossing is een combinatie van Fabric notebooks met een lichtgewicht open source orchestrator zoals Apache Hamilton^[[Apache Hamilton](https://hamilton.apache.org/)] of Dagster core.^[D.w.z. dat we alleen de kernfuncties van Dagster gebruiken voor het definieren van de functies en assets, maar niet de webserver o en andere componenten gebruiken.] Een notebook draait volgens een schema of als activiteit in een Data Factory-pipeline.^[Microsoft Learn, [Develop, execute, and manage Microsoft Fabric notebooks](https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook), bijgewerkt 7 augustus 2026.] Deze aanpak heeft als voordeel dat het meerendeel van de transformatie code bij een toekomstige migratie makkelijk hergebruikt kunnen worden.
 
@@ -387,92 +392,54 @@ Als een hybride, tussentijdse oplossing is een combinatie van Fabric notebooks m
 
 ## Transformatie en analyse
 
+Datatransformatie in Fabric worden uitgevoerd in notebooks, waarbij Spark^[[Apache Spark](https://spark.apache.org/faq.html).] de aanbevolen _compute engine_ is. Tegelijkertijd ondersteund Fabric ook DuckDB en polars.^[Microsoft Learn, [Use Python experience in notebooks](https://learn.microsoft.com/en-us/fabric/data-engineering/using-python-experience-on-notebook}).] Verschillende studies hebben inmiddels aangetoond dat DuckDB en polars betere prijs/prestatie verhouding leveren voor analytische workloads tot 1 TB.^[Zie o.a. [polars vs. pyspark](https://pola.rs/posts/polars-pyspark-benchmarks/) en [DuckDB 2.0 vs Polars vs Spark on One Machine](https://dev.to/firfircelik/duckdb-20-vs-polars-vs-spark-on-one-machine-150m-rows-under-a-45-gib-cap-h38).] Het feit dat Decathlon is overgestapt van Spark naar polars^[[Polars at Decathlon: Ready to Play?](https://pola.rs/posts/case-decathlon/)] en de overname van DuckDB Labs door AWS^[[AWS and DuckLabs: Building the future of analytics together](https://aws.amazon.com/blogs/big-data/aws-and-ducklabs-building-the-future-of-analytics-together/)] leveren voldoende aanwijzingen dat deze engines het meest geschikt zijn voor de gemeenten gegeven hun de data volumes.
+
+Een benchmark van Endjin vergelijkt de prestaties van DuckDB en Spark _binnen_ een Fabric notebook.^[Endjin, [Fabric performance benchmarking: Spark versus Python notebooks](https://endjin.com/blog/fabric-performance-benchmarking-spark-versus-python-notebooks), 22 april 2026.] Deze benchmark wijst uit dat DuckDB en polars een factor 8 goedkoper zijn dan PySpark. Onderstaand tabel geeft deze resultaten weer voor het verwerken van een dataset met circa 30 miljoen rijen, ongeveer 5 GB ruwe CSV-data. Hierbij is uitgegaan van de default configuratie voor een PySpark notebook (2x 8 cores 56 GB geheugen, kosten 8 CU per seconde) en Python notebook (2 vCores, 1 CU per seconde). Alhoewel DuckDB en polar 6% resp. 39% langzamer zijn, zijn kosten in deze de doorslaggevende factor om te kiezen voor DuckDB en polars als de standaard _compute engine_ binnen Fabric notebooks.
+
+| Configuratie | CUs/s | Mediaan verwerkingstijd (s) | Geindexeerd |
+|---|:---:|:------:|:---:|
+| PySpark | 8 | 125.691 | 100 |
+| DuckDB | 1 | 133.59 | 106 |
+| polars | 1 | 174.876 | 139 |
+| pandas | 1 | 275.515 | 219 |
+
+DuckDB en polars werken direct _out-of-the-box_ in een Fabric notebook. Prestaties hangen af van de omvang van de data: bij grotere en complexere queries is DuckDB sneller. Bij kleinere datasets zijn Polars en Pandas efficiënter, omdat het inladen van data in DuckDB dan relatief veel tijd kost. Het verschil in tijd is echter niet zodanig groot dat het doorslaggevend is in de keuze van de _engine_. Dat hangt er veel meer vanaf of data engineers c.q. gebruikers liever met SQL of dataframes werken.
+
+## Transformatie en analyse: geodata {#sec-fabric-geodata}
+
+Binnen gemeenten wordt veel met geografische data gewerkt, waarvoor met name FME wordt gebruikt.^[[FME](https://fme.safe.com/fme-in-action/data-types/gis-location-intelligence/)]. Binnen de voorgestelde open source stack is het mogelijk om met **DuckDB Spatial Extension**^[DuckDB, [Spatial Extension](https://duckdb.org/docs/stable/core_extensions/spatial/overview.html); zie ook de introductie in de [blogpost](https://duckdb.org/2023/04/28/spatial.html).] binnen een Python notebook geografische analysis te doen. Deze extensie voegt een `GEOMETRY`-datatype en een set ruimtelijke functies (`ST_*`) toe. Via GDAL-integratie leest en schrijft ze tientallen geo-formaten. Voor het uitgangspunt van open standaarden is relevant dat DuckDB hiermee ook **GeoParquet**^[[GeoParquet](https://geoparquet.org/).] ondersteunt, de open standaard voor het opslaan van geodata in het Parquet-bestandsformaat.
+
+Een korte vergelijking (zie onderstaand tabel) tussen DuckDB spatial en GeoPandas laat zien dat er geen overduidelijke winnaar is tussen deze twee. We kunnen voorlopig concluderen dat binnen Python notebooks gewerkt kan worden met geodata. Een volledige vervanging van FME vereist nader onderzoek.
+
+| Test                                    | DuckDB spatial | GeoPandas | Sneller            |
+| --------------------------------------- | -------------- | --------- | ------------------ |
+| Spatial join, 900k objecten             | 5 s            | 7 s       | DuckDB             |
+| Objecten binnen gemeentegrens Rotterdam | 74             | 12        | GeoPandas (ca. 6x) |
+| Geheugengebruik                         | Lager          | Hoger     | DuckDB             |
 
 
-## Lakehouse: opslag, formaten en compute {#sec-fabric-lakehouse-compute}
+## Opslag en tabelformaat {#sec-fabric-lakehouse-compute}
 
-De opslaglaag van Fabric draait om **OneLake**, een organisatiebreed datalake op basis van Azure Data Lake Storage (ADLS). Fabric gebruikt **Apache Parquet** voor de gegevensbestanden en **Delta Lake** als tabelformaat. OneLake biedt daarnaast toegang tot externe opslag via *shortcuts*.^[Microsoft Learn, [What is OneLake?](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview), bijgewerkt 23 augustus 2026.] Toegang via Azure-opslag-API's kent beperkingen: onder meer rechten en Fabric-items beheert de gebruiker via Fabric-specifieke voorzieningen.^[Microsoft Learn, [OneLake API parity with Azure Storage](https://learn.microsoft.com/en-us/fabric/onelake/onelake-api-parity), bijgewerkt 14 februari 2025, geraadpleegd 12 oktober 2026.]
+De opslaglaag van Fabric draait om **OneLake**, een organisatiebreed datalake op basis van Azure Data Lake Storage (ADLS). Fabric gebruikt **Apache Parquet** voor de gegevensbestanden en **Delta Lake** als tabelformaat. OneLake biedt daarnaast toegang tot externe opslag via *shortcuts*.^[Microsoft Learn, [What is OneLake?](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview), bijgewerkt 23 augustus 2026.] De door Fabric gepinde `deltalake`-versies ondersteunen niet alle Delta Lake-functies. Microsoft noemt onder meer *deletion vectors*, *column mapping* en *type widening*.^[Microsoft Learn, [Delta Lake table format interoperability](https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability), bijgewerkt 7 oktober 2026.]
 
-Open gegevensbestanden zijn daarom slechts één onderdeel van de exitstrategie. De exitproef moet ook metadata, toegangsbeheer en afhankelijkheden van shortcuts toetsen (zie @sec-exittoets).
+Voor DuckDB kan de `delta`-extensie worden gebruikt voor het lezen en schrijven naar OneLake. De extensie is gebouwd op de Delta Kernel. Ze leest Delta-tabellen met `delta_scan()`, ondersteunt *deletion vectors* en *time travel* en kan rijen toevoegen met `INSERT INTO`. DuckDB laadt de extensie bij eerste gebruik automatisch. Microsoft noemt `delta_scan` in Python notebooks als alleen-lezen workaround voor tabellen met *deletion vectors*.^[DuckDB, [Delta Extension](https://duckdb.org/docs/current/core_extensions/delta), geraadpleegd oktober 2026; Microsoft Learn, [Delta Lake table format interoperability](https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability), bijgewerkt 7 oktober 2026.] De DuckDB-documentatie meldt een regressie bij Azure OneLake door een wijziging in `delta-kernel-rs`.
 
-### Open bestands- en tabelformaat by default
+polars kan in een Python notebook ook lezen en schrijven met Delta Lake. `read_delta` laadt een tabel direct, `scan_delta` leest *lazy* en beide ondersteunen *time travel* via de parameter `version`. polars gebruikt hiervoor delta-rs en leest alleen de bestanden die de transactielog aanwijst.^[Delta Lake, [Reading Delta Lake Tables into Polars DataFrames](https://delta.io/blog/2022-12-22-reading-delta-lake-tables-polars-dataframe/), 22 december 2022. De blog is ouder dan de huidige polars-versies; Microsoft Learn bevestigt dat Python notebooks in Fabric `read_delta` en `write_delta` met delta-rs als backend uitvoeren en daardoor dezelfde beperkingen kennen.]
 
-Wij stellen Delta Lake voor als voorkeursformaat vanwege de gedocumenteerde integratie met Fabric.^[Microsoft Learn, [Delta Lake table format interoperability](https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability), bijgewerkt 7 oktober 2026.] Het bronmateriaal noemt de vergelijking met Apache Iceberg nog als open onderzoeksvraag. Het bronmateriaal bevat geen verslag van een vergelijkende pilot. Minder configuratie is daarom geen vastgestelde uitkomst; de voorgestelde vergelijking staat in @sec-beproeving-tabelformaat.^[Uit de werksessie: `Bevindingen Exit Strategie Fabric.md`, onderdeel 'Vervolgstappen': 'Iceberg versus Delta: verder uitzoeken'. Een meetdatum, geteste versies en vergelijkingsresultaten ontbreken.]
+Toegang via Azure-opslag-API's kent beperkingen: onder meer rechten en Fabric-items beheert de gebruiker via Fabric-specifieke voorzieningen.^[Microsoft Learn, [OneLake API parity with Azure Storage](https://learn.microsoft.com/en-us/fabric/onelake/onelake-api-parity), bijgewerkt 14 februari 2025, geraadpleegd 12 oktober 2026.]
 
-### Metadata-virtualisatie is geen bewezen migratiepad {#sec-metadata-migratie}
-
-OneLake kan metadata van Delta Lake en Apache Iceberg virtualiseren voor toegang vanuit andere engines. De omzetting van Delta Lake naar Iceberg levert Iceberg V2-metadata op. Microsoft documenteert beperkingen voor private links, transactieaantallen en ondersteunde tabelkenmerken.^[Microsoft Learn, [Use Iceberg tables with OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-iceberg-tables), bijgewerkt 16 september 2026, geraadpleegd 12 oktober 2026. De bron vereist minder dan 5.000 transacties of commits en beschrijft verschillen tussen beide conversierichtingen.]
-
-Deze toegang bewijst nog niet dat een tabel na vertrek uit OneLake zelfstandig bruikbaar blijft. Iceberg-metadata kan absolute padverwijzingen bevatten; verplaatsing kan herschrijving vereisen.^[Microsoft Learn, [Use Iceberg tables with OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-iceberg-tables), onderdeel 'Iceberg table metadata storage isn't portable', geraadpleegd 12 oktober 2026.] Toets daarom lezen, schrijven, benodigde historie en metadata op de doelomgeving. Bepaal conversiekosten afzonderlijk van de kosten voor een overstap met behoud van Delta Lake (zie @sec-migratiematrix).
-
-### Open compute-engines zijn standaard beschikbaar, met beperkingen
-
-In de **Python notebooks** van Fabric zijn **DuckDB** en **polars** standaard beschikbaar.^[Microsoft Learn, [Using Python experience on a notebook](https://learn.microsoft.com/en-us/fabric/data-engineering/using-python-experience-on-notebook), geraadpleegd 12 oktober 2026.] De door Fabric gepinde `deltalake`-versies ondersteunen niet alle Delta Lake-functies. Microsoft noemt onder meer *deletion vectors*, *column mapping* en *type widening*.^[Microsoft Learn, [Delta Lake table format interoperability](https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability), bijgewerkt 7 oktober 2026.] Dit zijn backend- en versiegebonden beperkingen, geen algemene beperking van Python notebooks. Leg de geteste versies en tabelkenmerken vast in @sec-beproeving-tabelformaat.
-
-### DuckDB leest en schrijft Delta Lake via de `delta`-extensie
-
-De extensie is gebouwd op de Delta Kernel. Ze leest Delta-tabellen met `delta_scan()`, ondersteunt *deletion vectors* en *time travel* en kan rijen toevoegen met `INSERT INTO`. DuckDB laadt de extensie bij eerste gebruik automatisch. Microsoft noemt `delta_scan` in Python notebooks als alleen-lezen workaround voor tabellen met *deletion vectors*.^[DuckDB, [Delta Extension](https://duckdb.org/docs/current/core_extensions/delta), geraadpleegd oktober 2026; Microsoft Learn, [Delta Lake table format interoperability](https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability), bijgewerkt 7 oktober 2026.] De DuckDB-documentatie meldt een regressie bij Azure OneLake door een wijziging in `delta-kernel-rs`. De pilot toetst of de extensie op OneLake werkt `[TODO: verifiëren]`.
-
-### polars leest en schrijft Delta Lake ook
-
-`read_delta` laadt een tabel direct, `scan_delta` leest *lazy* en beide ondersteunen *time travel* via de parameter `version`. polars gebruikt hiervoor delta-rs en leest alleen de bestanden die de transactielog aanwijst.^[Delta Lake, [Reading Delta Lake Tables into Polars DataFrames](https://delta.io/blog/2022-12-22-reading-delta-lake-tables-polars-dataframe/), 22 december 2022. De blog is ouder dan de huidige polars-versies; Microsoft Learn bevestigt dat Python notebooks in Fabric `read_delta` en `write_delta` met delta-rs als backend uitvoeren en daardoor dezelfde beperkingen kennen.]
-
-### Afweging van compute en aanbeveling {#sec-compute-afweging}
-
-**Keuze en alternatieven.** De enginekeuze beïnvloedt uitvoering, beheer en hergebruik van transformaties. Vergelijk DuckDB en polars in Python notebooks met Spark/PySpark en Fabric Warehouse. Spark is zelf open source onder Apache 2.0 en kan buiten Fabric draaien.^[Apache Spark, [FAQ](https://spark.apache.org/faq.html), geraadpleegd 12 oktober 2026.] De licentie van een engine is dus iets anders dan afhankelijkheid van de beheerde Fabric-dienst.
-
-**Argumenten.** Vergelijk openheid, beschikbare functies en herbruikbaarheid afzonderlijk van het capaciteitsverbruik. De endjin-benchmark verwerkt circa 30 miljoen rijen, ongeveer 5 GB ruwe CSV-data. De onderstaande medianen komen uit de gepubliceerde tabellen.^[Endjin, [Fabric performance benchmarking: Spark versus Python notebooks](https://endjin.com/blog/fabric-performance-benchmarking-spark-versus-python-notebooks), 22 april 2026, onderdelen 'Configurations', 'Elapsed Time Analysis', 'Execution Time Analysis' en 'CU Cost Analysis'.]
+Alles overwegende is het advies om OneLake met Delta Lake voor tabelformaat te gebruiken vanwege de goede integratie met Fabric. De impact van een migratie naar een ander tabelformaat (Apache Iceberg, DuckLake) is naar verwachting laag (zie @sec-discussie-aanbeveling voor meer details).
 
 
-::: {.column-page-right}
+## Publicatie en gebruik {#sec-fabric-odata}
 
-| Engine en configuratie | Uitvoering (s) | Opstart (s) | Totaal (s) | CU-seconden |
-|-----------|---:|---:|---:|---:|
-| DuckDB, 2 vCores | 107,871 | 24,356 | 133,590 | 107,871 |
-| DuckDB, 8 vCores | 47,037 | 129,215 | — | 188,148 |
-| Spark, driver en één executor van elk 8 vCores | 107,091 | 18,600 | 125,691 | — |
-| Spark, driver en één executor van elk 4 vCores | 149,619 | 194,956 | — | 598,478 |
+Voor het ontsluiten van data naar afnemers, zowel intern (bijvoorbeeld Power BI) als extern (derde partijen), biedt Microsoft Fabric verschillende opties. Hierbij is PowerBI de meest gebruikte c.q. aanbevolen route, waarbij het gebruik van Direct Lake wordt aanbevolen voor de integratie met Delta Lake.^[Microsoft Learn, [Direct Lake overview](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview).] Daarnaast wordt PowerBI veel gebruikt door gemeenten voor de zogenaamde semantische laag: KPIs, metrics en rapportages worden in deze laag gedefinieerd en berekend.^[Microsoft Learn, [Build Power BI Reports with Direct Lake Tables](https://learn.microsoft.com/en-us/fabric/fundamentals/building-reports).]
 
-:::
+Alhoewel PowerBI een Microsoft-specifiek product is, is er binnen de industrie een beweging ingezet om te komen tot een open standaard voor de semantische laag, namelijk Apache Ossie.^[[Apache Ossie](https://ossie.apache.org/).] Meer dan vijftig leveranciers hebben zich inmiddels aangesloten bij dit initatief, die het makkelijk moet maken om conversies tussen verschillende softwarepakketten te maken. Denk bijvoorbeeld aan de consersie van een semantische laag die in PowerBI is gebouwd naar dbt, of andersom.
 
-Een streep betekent dat de waarde niet afzonderlijk in de gebruikte brontabellen staat. De totaaltijden zijn overgenomen, niet berekend door de afzonderlijke medianen op te tellen. De snelste DuckDB-uitvoering gebruikt een andere configuratie dan de DuckDB-run waarvoor de bron een totaaltijd vergelijkt.
+Daarnaast biedt PowerBI een goede integratie met om te koppelen met een OData API. Het implementeren van een OData interface op Delta Lake vereist echter het nodige ontwikkelwerk. Voor de korte termijn (fase 1) wordt daarom geadviseerd om met PowerBI te werken. In @sec-discussie-aanbeveling wordt dieper ingegaan op een toekomstige migratie naar OData en DCAT.
 
-De kostentabel geeft circa 5,55 maal zoveel CU-seconden voor de goedkoopste Spark-run als voor de goedkoopste DuckDB-run. De conclusie van de bron noemt echter 4 tot 5 maal; dit rapport volgt de tabelwaarden.^[Berekening op basis van de endjin-kostentabel: 598,478 / 107,871 ≈ 5,55. Dit betreft uitsluitend de beschreven workload en configuraties.] Deze vergelijking bewijst geen besparing op de gemeentelijke capaciteitsrekening of totale eigendomskosten.
-
-**Risico's en beperkingen.** De gerapporteerde gemeentelijke beproevingen bevatten geen DuckDB–Spark-CU-vergelijking (zie @sec-beproeving-duckdb). De pilot moet verschillende workloads, benodigde Delta-functies, gelijktijdige verwerking en foutafhandeling vergelijken. Gebruik dezelfde invoer en resultaatcontroles; rapporteer configuratie en opstarttijd afzonderlijk.
-
-**Migratiekosten.** Inventariseer Fabric-specifieke API's, opslagtoegang en planning, ook wanneer de engine open source is. Meet de aanpassingsuren en uitvoering buiten Fabric volgens @sec-exittoets.
-
-**Aanbeveling.** Beproef Delta Lake met Python notebooks en DuckDB/polars als voorkeursrichting voor de *transform*-, *model*- en *metrics*-lagen. Vergelijk met Spark/PySpark voordat de gemeenten per workload een keuze vaststellen. De pilotopzet staat in @sec-beproeving-orchestratie.
-
-
-
-## OData als standaard koppelvlak {#sec-fabric-odata}
-
-Voor het ontsluiten van data naar afnemers, zowel intern (bijvoorbeeld Power BI) als extern (derde partijen), adviseren wij **OData v4** als standaard koppelvlak. OData (Open Data Protocol) is een open protocol voor het bouwen en gebruiken van REST-API's op data. OASIS heeft het gestandaardiseerd, en het is goedgekeurd als ISO/IEC-standaard.^[OData.org, [OData](https://www.odata.org/): "standardized by OASIS and approved as an ISO/IEC International Standard". De ISO-publicatie zelf is niet geraadpleegd `[TODO: verifiëren]`.] Het definieert uniform en leverancieronafhankelijk hoe afnemers data opvragen, filteren, pagineren en van metadata voorzien.
-
-Het gebruik van OData als standaard heeft drie voordelen:
-
-- **Koppeling met Power BI zonder gateway, afhankelijk van de authenticatiemethode.** Power BI heeft een native OData-connector. Bij de authenticatiemethoden Anoniem, Web API en organisatieaccount is geen gateway nodig. Bij Basic en Windows is wel een gateway nodig.^[Microsoft Learn, [Power BI OData Feed](https://learn.microsoft.com/en-us/power-query/connectors/odata-feed), bijgewerkt 13 november 2025. Joins over OData kunnen traag zijn.] Een OData-endpoint is een gestandaardiseerde REST-API over HTTP. De datastroom loopt daardoor via het open protocol in plaats van via een leverancierspecifieke tussenlaag. Dat vereenvoudigt de architectuur en vergroot de overdraagbaarheid. Dit document beschrijft niet welke component het OData-endpoint op Fabric levert `[TODO: verifiëren]`.
-- **Direct herbruikbaar door derden.** Omdat OData een open, breed ondersteunde standaard is, kunnen andere applicaties en overheden data via OData direct gebruiken, zonder maatwerkkoppelingen.
-- **Aansluiting op datacatalogus.** Een OData-service beschrijft zichzelf via een `$metadata`-document. Met deze metadata kunnen beheerders datasets mogelijk via **DCAT** in een catalogus opnemen `[TODO: verifiëren]`. De pilot toetst dit. Dat kan de vindbaarheid en governance verbeteren.
-
-Met OData als standaard koppelvlak ontkoppelen de gemeenten de *consumptie* van data van de onderliggende opslag- en verwerkingskeuzes. Afnemers zien een stabiel, open contract, ongeacht welke engine of welk platform erachter draait.
-
-## Geodata met GeoParquet en DuckDB spatial {#sec-fabric-geodata}
-
-Een belangrijk aandachtspunt voor gemeenten is de verwerking van **geografische data**. Beproef of geodatatransformaties binnen dezelfde open stack kunnen draaien. Beoordeel overige GIS-functies afzonderlijk.
-
-Dat is mogelijk. **DuckDB** beschikt over een **`spatial`-extensie** die geospatiale dataverwerking rechtstreeks in de engine ondersteunt.^[DuckDB, [Spatial Extension](https://duckdb.org/docs/stable/core_extensions/spatial/overview.html); zie ook de introductie in de [blogpost](https://duckdb.org/2023/04/28/spatial.html).] Deze extensie voegt een `GEOMETRY`-datatype en een set ruimtelijke functies (`ST_*`) toe. Via GDAL-integratie leest en schrijft ze tientallen geo-formaten. Voor het uitgangspunt van open standaarden is relevant dat DuckDB hiermee ook **GeoParquet** ondersteunt, de open standaard voor het opslaan van geodata in het Parquet-bestandsformaat.
-
-Dit betekent dat de gemeenten geodata volgens dezelfde principes kunnen inrichten als de rest van het lakehouse (zie @sec-lakehouse en @sec-fabric-lakehouse-compute):
-
-- **Opslag** in **GeoParquet** — een open, kolomgeoriënteerd formaat, consistent met de Parquet-keuze voor overige data.
-- **Verwerking** met de **DuckDB**-engine in Python notebooks voor ondersteunde ruimtelijke bewerkingen; toets de vereiste functies per workload.
-
-De gerapporteerde geotests laten verschillen per bewerking zien (zie @sec-beproeving-duckdb). Ze bewijzen geen volledige GIS-vervanging of lagere beheerlast. Toets verwerking van GeoParquet op OneLake, benodigde aanvullende GIS-functies en uitvoering buiten Fabric voordat de gemeenten deze inrichting vaststellen.
-
-## OpenLineage als standaard voor *data lineage* {#sec-fabric-openlineage}
+## Data lineage en observability {#sec-fabric-openlineage}
 
 Data lineage is het inzichtelijk maken van de herkomst en transformatie van data door de hele keten. Het is een kwaliteitseis voor een lakehouse (zie @sec-lakehouse). Wij streven naar **OpenLineage** als open standaard, zodat lineage niet van één leverancier afhankelijk wordt en waar mogelijk op *column-level* inzichtelijk is.
 
@@ -500,6 +467,31 @@ De volgende mogelijkheden en onzekerheden vormen het vertrekpunt voor de pilot:
 
 # Discussie en aanbevelingen {#sec-discussie-aanbeveling}
 
+## Orchecstrator
+
+## Delta Lake vs Iceberg
+
+OneLake kan metadata van Delta Lake en Apache Iceberg virtualiseren voor toegang vanuit andere engines. De omzetting van Delta Lake naar Iceberg levert Iceberg V2-metadata op. Microsoft documenteert beperkingen voor private links, transactieaantallen en ondersteunde tabelkenmerken.^[Microsoft Learn, [Use Iceberg tables with OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-iceberg-tables), bijgewerkt 16 september 2026, geraadpleegd 12 oktober 2026. De bron vereist minder dan 5.000 transacties of commits en beschrijft verschillen tussen beide conversierichtingen.]
+
+Deze toegang bewijst nog niet dat een tabel na vertrek uit OneLake zelfstandig bruikbaar blijft. Iceberg-metadata kan absolute padverwijzingen bevatten; verplaatsing kan herschrijving vereisen.^[Microsoft Learn, [Use Iceberg tables with OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-iceberg-tables), onderdeel 'Iceberg table metadata storage isn't portable', geraadpleegd 12 oktober 2026.] Toets daarom lezen, schrijven, benodigde historie en metadata op de doelomgeving. Bepaal conversiekosten afzonderlijk van de kosten voor een overstap met behoud van Delta Lake (zie @sec-migratiematrix).
+
+
+## OData en DCAT
+
+
+Ontsluit data naar afnemers via OData v4 en gebruik FastAPI^[[FastAPI](https://fastapi.tiangolo.com/) is een open source Python-framework voor het bouwen van APIs op basis van type hints en OpenAPI.] en pydantic v2^[[Pydantic](https://docs.pydantic.dev/latest/) is een open source Python-bibliotheek voor datavalidatie. FastAPI gebruikt pydantic voor validatie van requests en responses.] als basis voor het implementeren van APIs en datavalidatie. Power BI kan met bepaalde authenticatiemethoden rechtstreeks koppelen, zonder Power BI data gateway.
+
+adviseren wij **OData v4** als standaard koppelvlak. OData (Open Data Protocol) is een open protocol voor het bouwen en gebruiken van REST-API's op data. OASIS heeft het gestandaardiseerd, en het is goedgekeurd als ISO/IEC-standaard.^[OData.org, [OData](https://www.odata.org/): "standardized by OASIS and approved as an ISO/IEC International Standard". De ISO-publicatie zelf is niet geraadpleegd `[TODO: verifiëren]`.] Het definieert uniform en leverancieronafhankelijk hoe afnemers data opvragen, filteren, pagineren en van metadata voorzien.
+
+Het gebruik van OData als standaard heeft drie voordelen:
+
+- **Koppeling met Power BI zonder gateway, afhankelijk van de authenticatiemethode.** Power BI heeft een native OData-connector. Bij de authenticatiemethoden Anoniem, Web API en organisatieaccount is geen gateway nodig. Bij Basic en Windows is wel een gateway nodig.^[Microsoft Learn, [Power BI OData Feed](https://learn.microsoft.com/en-us/power-query/connectors/odata-feed), bijgewerkt 13 november 2025. Joins over OData kunnen traag zijn.] Een OData-endpoint is een gestandaardiseerde REST-API over HTTP. De datastroom loopt daardoor via het open protocol in plaats van via een leverancierspecifieke tussenlaag. Dat vereenvoudigt de architectuur en vergroot de overdraagbaarheid. Dit document beschrijft niet welke component het OData-endpoint op Fabric levert `[TODO: verifiëren]`.
+- **Direct herbruikbaar door derden.** Omdat OData een open, breed ondersteunde standaard is, kunnen andere applicaties en overheden data via OData direct gebruiken, zonder maatwerkkoppelingen.
+- **Aansluiting op datacatalogus.** Een OData-service beschrijft zichzelf via een `$metadata`-document. Met deze metadata kunnen beheerders datasets mogelijk via **DCAT** in een catalogus opnemen `[TODO: verifiëren]`. De pilot toetst dit. Dat kan de vindbaarheid en governance verbeteren.
+
+Met OData als standaard koppelvlak ontkoppelen de gemeenten de *consumptie* van data van de onderliggende opslag- en verwerkingskeuzes. Afnemers zien een stabiel, open contract, ongeacht welke engine of welk platform erachter draait.
+
+
 ## Een open en gestandaardiseerde inrichting van Fabric
 
 Wij adviseren drie samenhangende vervolgstappen. De componentkeuzes blijven voorlopig totdat de gemeenten de resultaten en resterende risico's hebben beoordeeld.
@@ -517,6 +509,9 @@ Beproef OpenLineage met DuckDB/Hamilton en Marquez. Vergelijk met Spark/OpenLine
 Vergelijk notebooks met scheduling en Hamilton met Airflow/dbt (zie @sec-fabric-orchestrator). Meet planning, herstel, toegangsbeheer, capaciteit en beheerlast. Voer de gekozen dataketen vervolgens buiten Fabric uit. Stel een definitieve inrichting pas vast na toetsing van de migratiematrix en acceptatiecriteria in @sec-migratiematrix en @sec-exittoets.
 
 {{< pagebreak >}}
+
+
+
 
 ## Migratiepad naar digitale soevereiniteit {#sec-migratiepad}
 

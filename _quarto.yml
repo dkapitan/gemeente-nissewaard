@@ -1,4 +1,10 @@
 format:
+  html:
+    toc: true
+    toc-location: left
+    number-sections: true
+    grid:
+      margin-width: 350px
   typst:
     theme: [default, custom.scss]
     keep-typ: true
@@ -32,3 +38,5 @@ format:
 callout-icon: false
 crossref:
   sec-prefix: "Hoofdstuk"
+reference-location: margin
+citation-location: margin
