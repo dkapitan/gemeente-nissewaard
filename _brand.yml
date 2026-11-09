@@ -24,6 +24,7 @@ typography:
       source: google
   base:
     family: Mozilla Text
+    size: 1rem
   headings:
     family: Mozilla Headline
     weight: 600

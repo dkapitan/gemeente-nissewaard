@@ -8,12 +8,12 @@ author:
 date: 2026-10-22
 date-format: "D MMMM YYYY"
 lang: nl-nl
-fontsize: 10pt
 ---
 
 {{< pagebreak >}}
 
 ```{=typst}
+#set text(size: 10pt)
 #show heading.where(level: 2): set block(above: 2.5em)
 #show heading.where(level: 1): set text(size: 13pt)
 #show heading.where(level: 2): set text(size: 11pt)
@@ -45,7 +45,7 @@ Digitale soevereiniteit is binnen Nederland en Europa in het afgelopen decennium
 
 In de afgelopen paar jaar is de urgentie van soevereiniteit aanmerkelijk gestegen. Het afsluiten van de e-mailadressen van medewerkers van het Internationaal Strafhof, het beperken van de bandbreedte van Starlink voor Oekraïne, de voorgenomen overname van DigiD door een Amerikaans bedrijf: wat voorheen allicht nog als een 'luxe' werd gezien, is met deze voorvallen bittere noodzaak geworden voor Nederland en Europa.
 
-Wij hebben dit onderzoek uitgevoerd in een periode waarop flink werd gedebateerd en geopinieerd over dit onderwerp. We hebben bewust niet voor een grootse en meeslepende aanpak gekozen, maar klein en fijn. Samen met drie vooruitstrevende  Zuid-Hollandse gemeenten hebben we gekeken hoe we, binnen ons vakgebied van data science & engineering, op een pragmatische manier kunnen toewerken naar digitale soevereiniteit. We hebben de ruimte genomen om te experimenteren met alternatieve open source technieken. Met de nodige creativiteit en plezier kwamen we al doende tot de conclusie dat er veel te kiezen is en dat er een realistisch groeipad mogelijk is naar minder afhankelijkheid van Microsoft Fabric als dataplatform en analyse-omgeving.
+Wij hebben dit onderzoek uitgevoerd in een periode waarop flink werd gedebateerd en geopinieerd over dit onderwerp. We hebben bewust niet voor een grootse en meeslepende aanpak gekozen, maar klein en fijn. Samen met drie vooruitstrevende  Zuid-Hollandse gemeenten hebben we gekeken hoe we, binnen ons vakgebied van data science & engineering, op een pragmatische manier kunnen toewerken naar digitale soevereiniteit. Binnen de deelnemende gemeenten wordt Microsoft Fabric geïmplementeerd en daar zit gelijk de spanning tussen snel aan de slag kunnen gaan versus duurzaamheid op de langere termijn. Gemotiveerd om beiden zoveel als mogelijk samen te laten gaan bij de inrichting van het platform, zijn we praktisch aan de slag gegaan. We hebben de ruimte genomen om te experimenteren met alternatieve open source technieken. Met de nodige creativiteit en plezier kwamen we al doende tot de conclusie dat er veel te kiezen is en dat er een realistisch groeipad mogelijk is naar minder afhankelijkheid van Microsoft Fabric als dataplatform en analyse-omgeving.
 
 Wij hebben dit rapport zo objectief en feitelijk mogelijk opgesteld, zodat een 'eerlijke' vergelijking tussen Microsoft Fabric vs de open source stack wordt gemaakt. Wanneer ons bureauonderzoek en experimenten duidelijk uitsluitsel gaven, hebben wij de conclusies en aanbevelingen relatief stellig geformuleerd. In het geval dat de resultaten minder duidelijk voor of tegen een bepaalde keuze waren, zijn we voorzichtiger met onze conclusies en doen wij suggesties voor nader onderzoek.
 
@@ -86,9 +86,10 @@ De voorgestelde inrichtingskeuzes zijn gericht op het realiseren van vier voorde
 {{< pagebreak >}}
 
 ### Kies open koppelvlakken voor consumptie en beheer van data {.unnumbered .unlisted}
-- Ontwikkel en beheer de business intelligence (BI) laag (ook wel de *semantic layer* genoemd) in Power BI. Het belang van de semantic layer is enorm toegenomen met de komst van AI. Deze laag helpt agents de data goed te interpreteren. Volg daarom ook de ontwikkeling van Apache Ossie^[[Apache Ossie](https://ossie.apache.org/).] als nieuwe standaard, waarmee migratie naar een open source BI tool op termijn makkelijker wordt gemaakt.
-- Begin met het ontsluiten van data via APIs, met name de OData v4 standaard^[[OData](https://www.odata.org/).], in combinatie met de DCAT standaard.^[[Data Catalog Vocabulary (DCAT)](https://data.overheid.nl/ondersteuning/open-data/dcat) is een metadatastandaard voor de beschrijving van datasets.] Hierbij kan geleidelijk worden aangesloten op het Federatief Datastelsel vanuit de Interbestuurlijke datastrategie (IBDS).
+- Ontwikkel en beheer de business intelligence (BI) laag (ook wel de *semantic layer* genoemd) in Power BI. Het belang van de semantic layer is enorm toegenomen met de komst van AI. Deze laag helpt agents de data goed te interpreteren. Volg de ontwikkeling van Apache Ossie^[[Apache Ossie](https://ossie.apache.org/).] als nieuwe standaard, waarmee migratie naar een open source BI tool op termijn makkelijker wordt gemaakt.
 - Ga uit van OpenLineage^[[OpenLineage](https://openlineage.io/) is een standaard voor het verzamelen en analyseren van data lineage.] als toekomstige standaard voor *data lineage* en metadata binnen het gehele platform. Verken het gebruik van OpenLineage-compatible tools zoals OpenMetaData en Marquez.
+- Onderzoek het ontsluiten van data via APIs, met name de OData v4 standaard^[[OData](https://www.odata.org/).], in combinatie met de DCAT standaard.^[[Data Catalog Vocabulary (DCAT)](https://data.overheid.nl/ondersteuning/open-data/dcat) is een metadatastandaard voor de beschrijving van datasets.] Hierbij kan geleidelijk worden aangesloten op het Federatief Datastelsel vanuit de Interbestuurlijke datastrategie (IBDS).
+
 
 ### Gefaseerd toewerken naar digitale soevereiniteit {.unnumbered .unlisted}
 
@@ -155,7 +156,9 @@ De **derde generatie**, het lakehouse, combineert de eigenschappen van beide eer
 
 Samengevat ontwikkelen dataplatformen zich van gesloten en monolithisch (eerste generatie), via flexibel maar gefragmenteerd (tweede generatie), naar geïntegreerd en modulair op basis van open standaarden (derde generatie: het lakehouse).
 
+:::{.column-page-right}
 ![](images/generations-data-platforms.png)
+:::
 
 ::: {.panel-tabset}
 
@@ -292,9 +295,11 @@ Verschillende leveranciers bieden een centrale, geüniformeerde datagovernance-l
 
 ## Componenten van een lakehouse platform
 
+::: {.column-page-right}
 ![](images/srdp-component-view.png)
+:::
 
-Om de referentiearchitectuur concreet te maken, beschrijven we een bestaande referentie-implementatie die volledig op open source draait: het **Single-Repo Data Platform (SRDP)**.^[SRDP – Single-Repo Data Platform, [documentatie](https://docs.srdphub.com/) en [projectsite](https://srdphub.com/). SRDP is een open source referentieplatform waarin de hier beschreven componenten als samenhangende stack zijn uitgewerkt.] SRDP laat zien hoe open source componenten de functies van een lakehouse-platform invullen en samen één geheel vormen. We lichten de belangrijkste bouwstenen toe.
+Om de referentiearchitectuur concreet te maken, beschrijven we een bestaande referentie-implementatie die volledig op open source draait: het **Single-Repo Data Platform (SRDP)**.^[SRDP – Single-Repo Data Platform, [documentatie](https://docs.srdphub.com/) en [projectsite](https://srdphub.com/). SRDP is een open source referentieplatform waarin de hier beschreven componenten als één samenhangend dataplatform zijn uitgewerkt.] SRDP laat zien hoe open source componenten de functies van een lakehouse-platform invullen en samen één geheel vormen. We lichten de belangrijkste bouwstenen toe.
 
 ### Orchestratie
 
@@ -351,7 +356,9 @@ Een lakehouse-platform bestaat dus uit afgebakende, uitwisselbare bouwstenen: id
 
 Dit hoofdstuk vertaalt de referentiearchitectuur uit @sec-lakehouse naar een voorgestelde invulling met Microsoft Fabric. Uitgangspunt hierbij is de lakehouse architectuur op Fabric zoals door Microsoft is beschreven.^[[Greenfield lakehouse on Microsoft Fabric](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric).]
 
+::: {.column-page-right}
 ![Greenfield lakehouse implementatie met daarin 1) Data Factory als orchestrator; 2) Gebruik van notebooks voor transformaties; 3) Real-time ingestie van streaming data; 4) Real-time analytics en 5) Publicatie en gebruik van data door verschillende afnemers. Tevens getoond (zonder nummer) zijn OneLake als de centrale dataopslag en Purview voor data lineage.](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/media/greenfield-lakehouse-fabric/greenfield-lakehouse-fabric.svg)
+:::
 
 In het onderstaande wordt achtereenvolgens beschreven hoe de Data Factory, Fabric notebooks, OneLake en publicatie van data kunnen worden ingericht. Real-time data ingestie en analyse zijn niet in scope en worden derhalve niet behandeld.
 
@@ -383,7 +390,7 @@ Gegeven de voorkeur voor een _code-first_ aanpak, zijn experimenten gedaan met A
 
 :::
 
-Het gebruik van **Dagster** met Fabric is ook overwogen.^[Zie [Dagster vs. Azure Data Factory](https://dagster.io/vs/dagster-vs-azure-data-factory)] Het werd snel duidelijk dat dit bewerkelijk is, omdat Dagster dan in Microsoft Azure draait _naast_ Microsoft Fabric, wat naar verwachting veel extra integratiewerk met zich meebrengt.
+Het gebruik van **Dagster** met Fabric is ook overwogen.^[Zie [Dagster vs. Azure Data Factory](https://dagster.io/vs/dagster-vs-azure-data-factory)] Het werd snel duidelijk dat dit bewerkelijk is, omdat Dagster dan in Microsoft Azure draait _naast_ Microsoft Fabric, wat naar verwachting veel extra integratiewerk met zich meebrengt en hier geen documentatie van beschikbaar is.
 
 Als een hybride, tussentijdse oplossing is een combinatie van Fabric notebooks met een lichtgewicht open source orchestrator zoals Apache Hamilton^[[Apache Hamilton](https://hamilton.apache.org/)] of Dagster core.^[D.w.z. dat we alleen de kernfuncties van Dagster gebruiken voor het definiëren van de functies en assets, maar niet de webserver of andere componenten gebruiken.] Een notebook draait volgens een schema of als activiteit in een Data Factory-pipeline.^[Microsoft Learn, [Develop, execute, and manage Microsoft Fabric notebooks](https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook), bijgewerkt 7 augustus 2026.] Deze aanpak heeft als voordeel dat het merendeel van de transformatiecode bij een toekomstige migratie makkelijk kan worden hergebruikt.
 
@@ -423,7 +430,7 @@ Een benchmark van Endjin vergelijkt de prestaties van DuckDB en Spark _binnen_ e
 | polars | 1 | 174.876 | 139 |
 | pandas | 1 | 275.515 | 219 |
 
-DuckDB en polars werken direct _out-of-the-box_ in een Fabric notebook. Prestaties hangen af van de omvang van de data: bij grotere en complexere queries is DuckDB sneller. Bij kleinere datasets zijn Polars en Pandas efficiënter, omdat het inladen van data in DuckDB dan relatief veel tijd kost. Het verschil in tijd is echter niet zodanig groot dat het doorslaggevend is in de keuze van de _engine_. Dat hangt er veel meer vanaf of data engineers c.q. gebruikers liever met SQL of dataframes werken.
+DuckDB en polars werken direct _out-of-the-box_ in een Fabric Python-notebook. Prestaties hangen af van de omvang van de data: bij grotere en complexere queries is DuckDB sneller. Bij kleinere datasets zijn Polars en Pandas efficiënter, omdat het inladen van data in DuckDB dan relatief veel tijd kost. Het verschil in tijd is echter niet zodanig groot dat het doorslaggevend is in de keuze van de _engine_. Dat hangt er veel meer vanaf of data engineers c.q. gebruikers liever met SQL of dataframes werken.
 
 ## Transformatie en analyse: geodata
 
@@ -440,7 +447,7 @@ Een korte vergelijking (zie onderstaande tabel) tussen DuckDB spatial en GeoPand
 
 ## Opslag, tabelformaat en catalogus
 
-De opslaglaag van Fabric draait om **OneLake**, een organisatiebreed datalake op basis van Azure Data Lake Storage (ADLS). Fabric gebruikt **Apache Parquet** voor de gegevensbestanden en **Delta Lake** als tabelformaat. OneLake biedt daarnaast toegang tot externe opslag via *shortcuts*.^[Microsoft Learn, [What is OneLake?](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview), bijgewerkt 23 augustus 2026.] Binnen Fabric is het niet mogelijk zelf de versie van Delta Lake te veranderen. Omdat Fabric een oudere versie van Delta Lake gebruikt, is functionaliteit uit nieuwere versies niet beschikbaar. Microsoft noemt onder meer *deletion vectors*, *column mapping* en *type widening*.^[Microsoft Learn, [Delta Lake table format interoperability](https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability), bijgewerkt 7 oktober 2026.]
+De opslaglaag van Fabric draait om **OneLake**, een organisatiebreed datalake op basis van Azure Data Lake Storage (ADLS). Fabric gebruikt **Apache Parquet** voor de gegevensbestanden en **Delta Lake** als tabelformaat. OneLake biedt daarnaast toegang tot externe opslag via *shortcuts*.^[Microsoft Learn, [What is OneLake?](https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview), bijgewerkt 23 augustus 2026.] Binnen Fabric is het niet mogelijk zelf de basis-configuratie van Delta Lake te veranderen. Daarbij moet rekening gehouden worden met het feit dat, afhankelijk van de gekozen werkwijze binnen Fabric, niet alle Delta Lake functies beschikbaar zijn.^[Microsoft Learn, [Delta Lake table format interoperability](https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability), bijgewerkt 7 oktober 2026.]
 
 Voor DuckDB kan de `delta`-extensie worden gebruikt voor het lezen en schrijven naar OneLake. De extensie is gebouwd op de Delta Kernel. Ze leest Delta-tabellen met `delta_scan()`, ondersteunt *deletion vectors* en *time travel* en kan rijen toevoegen met `INSERT INTO`. DuckDB laadt de extensie bij eerste gebruik automatisch. Microsoft noemt `delta_scan` in Python notebooks als alleen-lezen workaround voor tabellen met *deletion vectors*.^[DuckDB, [Delta Extension](https://duckdb.org/docs/current/core_extensions/delta), geraadpleegd oktober 2026; Microsoft Learn, [Delta Lake table format interoperability](https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability), bijgewerkt 7 oktober 2026.] De DuckDB-documentatie meldt een regressie bij Azure OneLake door een wijziging in `delta-kernel-rs`.
 
@@ -458,11 +465,12 @@ Daarnaast wordt Power BI veel gebruikt door gemeenten voor de zogenaamde semanti
 
 Arrow Database Connectivity (ADBC)^[[Arrow Database Connectivity](https://arrow.apache.org/docs/16.0/format/ADBC.html)] kan worden gebruikt om de snelheid van Power BI te vergroten. ADBC is een kolom-gebaseerd protocol om de resultaten vanuit een database of lakehouse te versturen naar een applicatie. Door ADBC te gebruiken, kan de hele data processing pijplijn van begin tot eind kolom-gebaseerd worden ingericht, wat de snelheid met soms met een factor 40 kan versnellen., kan
 
-Ook biedt Power BI een goede integratie om te koppelen met een OData API. Het implementeren van een OData interface op Delta Lake vereist echter het nodige ontwikkelwerk. Voor de korte termijn (fase 1) wordt daarom geadviseerd om met de standaard Power BI connectiviteit te werken (direct lake of sql-endpoint). In @sec-discussie-aanbeveling wordt dieper ingegaan op een toekomstige migratie naar OData en DCAT.
+Ook biedt Power BI een goede integratie om te koppelen met een OData API. Het implementeren van een OData interface op Delta Lake vereist echter het nodige ontwikkelwerk. Voor de korte termijn (fase 1) wordt daarom geadviseerd om met de directe Power BI-integratie (Direct Lake) binnen Fabric te werken. In @sec-discussie-aanbeveling wordt dieper ingegaan op een toekomstige migratie naar OData en DCAT.
 
 ## Data lineage en observability
 
-Microsoft Fabric OneLake biedt standaard data lineage functionaliteit.^[Microsoft Learn, [Lineage in Fabric](https://learn.microsoft.com/en-us/fabric/governance/lineage).] Hiermee is lineage op dataset c.q. tabelniveau te zien; het geeft geen inzicht in lineage op kolomniveau. Microsoft Purview^[Microsoft Learn, [Use Microsoft Purview to protect Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric).] wordt geadviseerd voor extra beveiliging en audits. Zolang met Fabric Data Factory wordt gewerkt als orchestrator, kunnen de gemeenten gebruik maken van de standaard lineage functies in OneLake. Uitgebreidere lineage functies kunnen worden overwogen in fase 2, wanneer de overstap naar een andere orchestrator wordt gemaakt.
+Microsoft Fabric OneLake biedt standaard data lineage functionaliteit.^[Microsoft Learn, [Lineage in Fabric](https://learn.microsoft.com/en-us/fabric/governance/lineage).] Hiermee is lineage op dataset te zien; het geeft geen inzicht in lineage op kolomniveau. Microsoft Purview^[Microsoft Learn, [Use Microsoft Purview to protect Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric).] wordt geadviseerd voor extra beveiliging en audits. Zolang met Fabric Data Factory wordt gewerkt als orchestrator, kunnen de gemeenten gebruik maken van de standaard lineage functies in OneLake. Uitgebreidere lineage functies kunnen worden overwogen in fase 2, wanneer de overstap naar een andere orchestrator wordt gemaakt. Verder onderzoek is nodig om te bepalen of inzage in data lineage binnen Fabric verbeterd kan worden door het gebruik van assets met Dagster Core in Python-notebooks.
+
 
 {{< pagebreak >}}
 
@@ -471,6 +479,12 @@ Microsoft Fabric OneLake biedt standaard data lineage functionaliteit.^[Microsof
 ## Groeipad naar een soeverein dataplatform
 
 Het onderzoek en de experimenten hebben uitgewezen dat de gemeenten voldoende opties hebben om geleidelijk te bewegen naar een volledig soeverein dataplatform. Gegeven de mogelijkheden, schetsen wij een migratiepad in drie fasen. De migratie van fase 1 naar fase 2 zal met name voor het data team een grote impact hebben. Van fase 2 naar fase 3 is vooral een infrastructurele migratie. In het vorige hoofdstuk is beschreven hoe Microsoft Fabric zoveel als mogelijk leveranciersonafhankelijk ingericht kan worden. In dit hoofdstuk bespreken we de belangrijkste punten per migratiestap.
+
+::: {.column-page-right}
+
+![](images/migratie-matrix.png)
+
+:::
 
 ::: {.panel-tabset}
 
@@ -560,6 +574,6 @@ SQL kan met name gebruikt worden aan het eind van de pipeline, dus bijvoorbeeld 
 
 ### Experimenteren met AI-assisted coding
 
-Het gebruik van AI-agents voor het ontwikkelen van software heeft in 2026 een vlucht genomen. Er is inmiddels voldoende bewijs en ervaring dat AI-assisted coding effectief ingezet kan worden voor data engineering. Denk daarbij aan het schrijven van Python-, SQL- en orchestratiecode. Voor de bovengenoemde stack en open source componenten bestaan AI-agents die data engineers en BI-ontwikkelaars ondersteunen bij het ontwikkelen van datapipelines. Omdat de agents uitsluitend met code werken (en niet met de feitelijke data noch persoonsgegevens), kunnen ze op een veilige manier worden ingezet.
+Het gebruik van AI-agents voor het ontwikkelen van software heeft in 2026 een vlucht genomen. Er is inmiddels voldoende bewijs en ervaring dat AI-assisted coding effectief ingezet kan worden voor data engineering. Denk daarbij aan het schrijven van Python-, SQL- en orchestratiecode. Voor de bovengenoemde stack en open source componenten bestaan AI-agents die data engineers en BI-ontwikkelaars ondersteunen bij het ontwikkelen van datapipelines. Daarbij kunnen aanvullende security maatregelen worden genomen zodat de agents uitsluitend met code werken (en niet met de feitelijke data noch persoonsgegevens). Dit opent mogelijkheden om AI-assisted coding veilig in te zetten.
 
 De suggestie is om een pilot te starten, bijvoorbeeld in combinatie met een masterclass, om de ontwikkelsnelheid en codekwaliteit te verhogen.^[De presentatie van de [masterclass AI-assisted coding](https://www.tue.nl/en/education/professional-education/current-programs/eaisi-academy/programs-for-professionals/masterclasses-data-ai/ai-assisted-coding) is als aparte bijlage toegevoegd aan dit rapport.]
