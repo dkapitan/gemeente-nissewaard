@@ -1,3 +1,3 @@
-# A template repository for writing reports in Quarto
+# Op weg naar data interoperabiliteit en digitale soevereiniteit
 
-Uses Quarto functionality (no need for extensions) to create a Tufte-style report.
+Deze repo bevat de broncode voor het rapport dat in opdracht van de gemeenten Hoeksche Waard, Nissewaard en Voorne aan Zee is opgesteld. Het maakt gebruik van [Quarto](https://quarto.org).
