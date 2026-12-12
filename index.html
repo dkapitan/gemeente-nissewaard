@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nl-nl" xml:lang="nl-nl"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.15">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Daniel Kapitan">
+<meta name="author" content="Tim van der Pol">
+<meta name="author" content="Daan Blinde">
+<meta name="dcterms.date" content="2026-12-12">
+
+<title>Op weg naar data interoperabiliteit en digitale soevereiniteit</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-485e7ee726b75d04597cf6bea25155d6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-55724e4a48a670bc9dcae4e8a220f2c0.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-485e7ee726b75d04597cf6bea25155d6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-79d37c8d1a33d8b3bb3f92dde7ed49eb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-dark-79d37c8d1a33d8b3bb3f92dde7ed49eb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="index_files/libs/bootstrap/bootstrap-79d37c8d1a33d8b3bb3f92dde7ed49eb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhoudsopgave</h2>
+   
+  <ul>
+  <li><a href="#voorwoord" id="toc-voorwoord" class="nav-link active" data-scroll-target="#voorwoord">Voorwoord</a></li>
+  <li><a href="#managementsamenvatting" id="toc-managementsamenvatting" class="nav-link" data-scroll-target="#managementsamenvatting">Managementsamenvatting</a></li>
+  <li><a href="#inleiding" id="toc-inleiding" class="nav-link" data-scroll-target="#inleiding"><span class="header-section-number">1</span> Inleiding</a>
+  <ul class="collapse">
+  <li><a href="#samenwerking-tussen-drie-gemeenten" id="toc-samenwerking-tussen-drie-gemeenten" class="nav-link" data-scroll-target="#samenwerking-tussen-drie-gemeenten"><span class="header-section-number">1.1</span> Samenwerking tussen drie gemeenten</a></li>
+  <li><a href="#minimale-afhankelijkheid-van-leveranciers-by-design" id="toc-minimale-afhankelijkheid-van-leveranciers-by-design" class="nav-link" data-scroll-target="#minimale-afhankelijkheid-van-leveranciers-by-design"><span class="header-section-number">1.2</span> Minimale afhankelijkheid van leveranciers <em>by design</em></a></li>
+  <li><a href="#vraagstelling" id="toc-vraagstelling" class="nav-link" data-scroll-target="#vraagstelling"><span class="header-section-number">1.3</span> Vraagstelling</a></li>
+  <li><a href="#leeswijzer" id="toc-leeswijzer" class="nav-link" data-scroll-target="#leeswijzer"><span class="header-section-number">1.4</span> Leeswijzer</a></li>
+  </ul></li>
+  <li><a href="#sec-lakehouse" id="toc-sec-lakehouse" class="nav-link" data-scroll-target="#sec-lakehouse"><span class="header-section-number">2</span> Lakehouse referentiearchitectuur</a>
+  <ul class="collapse">
+  <li><a href="#de-evolutie-van-dataplatformen" id="toc-de-evolutie-van-dataplatformen" class="nav-link" data-scroll-target="#de-evolutie-van-dataplatformen"><span class="header-section-number">2.1</span> De evolutie van dataplatformen</a></li>
+  <li><a href="#definitie-van-een-lakehouse" id="toc-definitie-van-een-lakehouse" class="nav-link" data-scroll-target="#definitie-van-een-lakehouse"><span class="header-section-number">2.2</span> Definitie van een lakehouse</a>
+  <ul class="collapse">
+  <li><a href="#kenmerken-opslag-en-bestandsformaten" id="toc-kenmerken-opslag-en-bestandsformaten" class="nav-link" data-scroll-target="#kenmerken-opslag-en-bestandsformaten"><span class="header-section-number">2.2.1</span> Kenmerken opslag en bestandsformaten</a></li>
+  <li><a href="#kenmerken-ondersteuning-voor-analytische-workloads" id="toc-kenmerken-ondersteuning-voor-analytische-workloads" class="nav-link" data-scroll-target="#kenmerken-ondersteuning-voor-analytische-workloads"><span class="header-section-number">2.2.2</span> Kenmerken ondersteuning voor analytische workloads</a></li>
+  </ul></li>
+  <li><a href="#kwaliteitseisen" id="toc-kwaliteitseisen" class="nav-link" data-scroll-target="#kwaliteitseisen"><span class="header-section-number">2.3</span> Kwaliteitseisen</a></li>
+  <li><a href="#open-standaarden" id="toc-open-standaarden" class="nav-link" data-scroll-target="#open-standaarden"><span class="header-section-number">2.4</span> Open standaarden</a></li>
+  <li><a href="#componenten-van-een-lakehouse-platform" id="toc-componenten-van-een-lakehouse-platform" class="nav-link" data-scroll-target="#componenten-van-een-lakehouse-platform"><span class="header-section-number">2.5</span> Componenten van een lakehouse platform</a>
+  <ul class="collapse">
+  <li><a href="#orchestratie" id="toc-orchestratie" class="nav-link" data-scroll-target="#orchestratie"><span class="header-section-number">2.5.1</span> Orchestratie</a></li>
+  <li><a href="#transformatie-en-analyse" id="toc-transformatie-en-analyse" class="nav-link" data-scroll-target="#transformatie-en-analyse"><span class="header-section-number">2.5.2</span> Transformatie en analyse</a></li>
+  <li><a href="#opslag-tabelformaat-en-catalogus" id="toc-opslag-tabelformaat-en-catalogus" class="nav-link" data-scroll-target="#opslag-tabelformaat-en-catalogus"><span class="header-section-number">2.5.3</span> Opslag, tabelformaat en catalogus</a></li>
+  <li><a href="#publicatie-en-gebruik" id="toc-publicatie-en-gebruik" class="nav-link" data-scroll-target="#publicatie-en-gebruik"><span class="header-section-number">2.5.4</span> Publicatie en gebruik</a></li>
+  <li><a href="#data-lineage-en-telemetrie" id="toc-data-lineage-en-telemetrie" class="nav-link" data-scroll-target="#data-lineage-en-telemetrie"><span class="header-section-number">2.5.5</span> Data lineage en telemetrie</a></li>
+  <li><a href="#identiteit-en-toegang" id="toc-identiteit-en-toegang" class="nav-link" data-scroll-target="#identiteit-en-toegang"><span class="header-section-number">2.5.6</span> Identiteit en toegang</a></li>
+  <li><a href="#gedeelde-infrastructuur" id="toc-gedeelde-infrastructuur" class="nav-link" data-scroll-target="#gedeelde-infrastructuur"><span class="header-section-number">2.5.7</span> Gedeelde infrastructuur</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#sec-fabric-lakehouse" id="toc-sec-fabric-lakehouse" class="nav-link" data-scroll-target="#sec-fabric-lakehouse"><span class="header-section-number">3</span> Lakehouse in Fabric</a>
+  <ul class="collapse">
+  <li><a href="#orchestratie-1" id="toc-orchestratie-1" class="nav-link" data-scroll-target="#orchestratie-1"><span class="header-section-number">3.1</span> Orchestratie</a></li>
+  <li><a href="#transformatie-en-analyse-1" id="toc-transformatie-en-analyse-1" class="nav-link" data-scroll-target="#transformatie-en-analyse-1"><span class="header-section-number">3.2</span> Transformatie en analyse</a></li>
+  <li><a href="#transformatie-en-analyse-geodata" id="toc-transformatie-en-analyse-geodata" class="nav-link" data-scroll-target="#transformatie-en-analyse-geodata"><span class="header-section-number">3.3</span> Transformatie en analyse: geodata</a></li>
+  <li><a href="#opslag-tabelformaat-en-catalogus-1" id="toc-opslag-tabelformaat-en-catalogus-1" class="nav-link" data-scroll-target="#opslag-tabelformaat-en-catalogus-1"><span class="header-section-number">3.4</span> Opslag, tabelformaat en catalogus</a></li>
+  <li><a href="#publicatie-en-gebruik-1" id="toc-publicatie-en-gebruik-1" class="nav-link" data-scroll-target="#publicatie-en-gebruik-1"><span class="header-section-number">3.5</span> Publicatie en gebruik</a></li>
+  <li><a href="#data-lineage-en-observability" id="toc-data-lineage-en-observability" class="nav-link" data-scroll-target="#data-lineage-en-observability"><span class="header-section-number">3.6</span> Data lineage en observability</a></li>
+  </ul></li>
+  <li><a href="#sec-discussie-aanbeveling" id="toc-sec-discussie-aanbeveling" class="nav-link" data-scroll-target="#sec-discussie-aanbeveling"><span class="header-section-number">4</span> Discussie en aanbevelingen</a>
+  <ul class="collapse">
+  <li><a href="#groeipad-naar-een-soeverein-dataplatform" id="toc-groeipad-naar-een-soeverein-dataplatform" class="nav-link" data-scroll-target="#groeipad-naar-een-soeverein-dataplatform"><span class="header-section-number">4.1</span> Groeipad naar een soeverein dataplatform</a></li>
+  <li><a href="#migratie-naar-open-source-dataplatform" id="toc-migratie-naar-open-source-dataplatform" class="nav-link" data-scroll-target="#migratie-naar-open-source-dataplatform"><span class="header-section-number">4.2</span> Migratie naar open source dataplatform</a>
+  <ul class="collapse">
+  <li><a href="#orchestrator" id="toc-orchestrator" class="nav-link" data-scroll-target="#orchestrator"><span class="header-section-number">4.2.1</span> Orchestrator</a></li>
+  <li><a href="#lakehouse" id="toc-lakehouse" class="nav-link" data-scroll-target="#lakehouse"><span class="header-section-number">4.2.2</span> Lakehouse</a></li>
+  <li><a href="#odata-en-dcat" id="toc-odata-en-dcat" class="nav-link" data-scroll-target="#odata-en-dcat"><span class="header-section-number">4.2.3</span> OData en DCAT</a></li>
+  <li><a href="#migratiematrix-per-platformonderdeel" id="toc-migratiematrix-per-platformonderdeel" class="nav-link" data-scroll-target="#migratiematrix-per-platformonderdeel"><span class="header-section-number">4.2.4</span> Migratiematrix per platformonderdeel</a></li>
+  </ul></li>
+  <li><a href="#migratie-naar-soevereine-clouddienst" id="toc-migratie-naar-soevereine-clouddienst" class="nav-link" data-scroll-target="#migratie-naar-soevereine-clouddienst"><span class="header-section-number">4.3</span> Migratie naar soevereine clouddienst</a></li>
+  <li><a href="#overige-aanbevelingen" id="toc-overige-aanbevelingen" class="nav-link" data-scroll-target="#overige-aanbevelingen"><span class="header-section-number">4.4</span> Overige aanbevelingen</a>
+  <ul class="collapse">
+  <li><a href="#sql-vs.-dataframes" id="toc-sql-vs.-dataframes" class="nav-link" data-scroll-target="#sql-vs.-dataframes"><span class="header-section-number">4.4.1</span> SQL vs.&nbsp;dataframes</a></li>
+  <li><a href="#experimenteren-met-ai-assisted-coding" id="toc-experimenteren-met-ai-assisted-coding" class="nav-link" data-scroll-target="#experimenteren-met-ai-assisted-coding"><span class="header-section-number">4.4.2</span> Experimenteren met AI-assisted coding</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Andere formaten</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Op weg naar data interoperabiliteit en digitale soevereiniteit</h1>
+<p class="subtitle lead">Inrichtingskeuzes Microsoft Fabric</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteurs</div>
+    <div class="quarto-title-meta-contents">
+             <p>Daniel Kapitan </p>
+             <p>Tim van der Pol </p>
+             <p>Daan Blinde </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Publicatiedatum</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">12 december 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div style="page-break-after: always;"></div>
+<div style="page-break-after: always;"></div>
+<section id="voorwoord" class="level1 unnumbered">
+<h1 class="unnumbered">Voorwoord</h1>
+<p>Digitale soevereiniteit is binnen Nederland en Europa in het afgelopen decennium steeds prominenter op de politiek-bestuurlijke agenda gekomen. Mede gedreven door de onthullingen van Edward Snowden in 2013, schreven de regeringsleiders van Duitsland, Denemarken, Estland en Letland in 2021 een brief aan de voorzitter van de Europese Commissie, Ursula von der Leyen, om “… de Europese Digitale Soevereiniteit versneld te verwezenlijken.”</p>
+<p>In de afgelopen paar jaar is de urgentie van soevereiniteit aanmerkelijk gestegen. Het afsluiten van de e-mailadressen van medewerkers van het Internationaal Strafhof, het beperken van de bandbreedte van Starlink voor Oekraïne, de voorgenomen overname van DigiD door een Amerikaans bedrijf: wat voorheen allicht nog als een ‘luxe’ werd gezien, is met deze voorvallen bittere noodzaak geworden voor Nederland en Europa.</p>
+<p>Wij hebben dit onderzoek uitgevoerd in een periode waarop flink werd gedebateerd en geopinieerd over dit onderwerp. We hebben bewust niet voor een grootse en meeslepende aanpak gekozen, maar klein en fijn. Samen met drie vooruitstrevende Zuid-Hollandse gemeenten hebben we gekeken hoe we, binnen ons vakgebied van data science &amp; engineering, op een pragmatische manier kunnen toewerken naar digitale soevereiniteit. Binnen de deelnemende gemeenten is gestart met Microsoft Fabric en daar zit gelijk de spanning tussen snel aan de slag kunnen gaan versus duurzaamheid op de langere termijn. Gemotiveerd om beiden zoveel als mogelijk samen te laten gaan bij de inrichting van het platform, zijn we praktisch aan de slag gegaan. We hebben de ruimte genomen om te experimenteren met alternatieve open source technieken. Met de nodige creativiteit en plezier kwamen we al doende tot de conclusie dat er veel te kiezen is en dat er een realistisch groeipad mogelijk is naar minder afhankelijkheid van Microsoft Fabric als dataplatform en analyse-omgeving.</p>
+<p>Wij hebben dit rapport zo objectief en feitelijk mogelijk opgesteld, zodat een ‘eerlijke’ vergelijking tussen Microsoft Fabric vs de open source stack wordt gemaakt. Wanneer ons bureauonderzoek en experimenten duidelijk uitsluitsel gaven, hebben wij de conclusies en aanbevelingen relatief stellig geformuleerd. In het geval dat de resultaten minder duidelijk voor of tegen een bepaalde keuze waren, zijn we voorzichtiger met onze conclusies en doen wij suggesties voor nader onderzoek.</p>
+<p>Door dit rapport te publiceren hopen wij een bijdrage te leveren aan het soevereiniteitsdebat, inclusief een concreet handelingsperspectief voor gemeenten en andere instellingen die de digitale onafhankelijkheid van hun dataplatform onder de loep willen nemen.</p>
+<p>Rotterdam, 12 december 2026.</p>
+<p>Daniel Kapitan<br>
+Tim van der Pol<br>
+Daan Blinde</p>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="managementsamenvatting" class="level1 unnumbered page-columns page-full">
+<h1 class="unnumbered">Managementsamenvatting</h1>
+<p>Een dataplatform is het fundament onder de bredere digitale transitie van gemeenten. Datagedreven werken, AI en het verbeteren van de dienstverlening zijn daarbij belangrijke ontwikkelrichtingen. De gemeenten Hoeksche Waard, Nissewaard en Voorne aan Zee zijn gezamenlijk gestart met de ontwikkeling van een dataplatform op basis van Microsoft Fabric. Fabric is een bewuste keuze voor dit moment, omdat het aansluit bij de huidige kennis en beheermogelijkheden. De technologie is een middel en geen doel op zich. Daarom denken de gemeenten vanaf het begin na over hun toekomstige bewegingsvrijheid. De groeiende politiek-bestuurlijke noodzaak voor digitale soevereiniteit vraagt bovendien om expliciete keuzes. Dat levert een spanningsveld op: hoe benutten de gemeenten de schaalbaarheid van Microsoft Fabric, zonder de regie over hun data en infrastructuur structureel uit handen te geven? Met dit rapport pakken de gemeenten zelf de regie en bepalen zij hun eigen koers.</p>
+<p>Digitale soevereiniteit is geen eindtoestand, maar een ontwikkelopgave. De gemeenten maken steeds een bewuste afweging tussen functionaliteit, kosten, beheerbaarheid, continuïteit en leveranciersafhankelijkheid. Dit rapport presenteert een routekaart om leveranciersafhankelijkheid te beperken via een <em>soevereiniteit by design</em>. De voorgestelde inrichting beoogt hergebruik van data, code en modellen bij een toekomstige migratie vanuit Fabric. Dit kan worden gerealiseerd door de volgende principes te hanteren bij de inrichting van Microsoft Fabric.</p>
+<section id="meetbare-voordelen-en-continue-toetsing" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="meetbare-voordelen-en-continue-toetsing">Meetbare voordelen en continue toetsing</h3>
+<p>De voorgestelde inrichtingskeuzes zijn gericht op het realiseren van vier voordelen:</p>
+<ol type="1">
+<li><strong>Overdraagbaarheid en continuïteit.</strong> Door te werken met open data engineering tools en open data formaten blijven data, code en modellen buiten Fabric bruikbaar, inclusief toegangsbeheer en herstel. Dit kan in de praktijk continu getoetst worden wanneer een nieuwe functie in gebruik wordt genomen.</li>
+<li><strong>Gefaseerde onafhankelijkheid.</strong> Beoordeel per migratiefase welke leveranciersafhankelijkheden verdwijnen en welke nieuwe beheerlast ontstaat.</li>
+<li><strong>Prijs-prestatieverhouding.</strong> Bureauonderzoek en de experimenten wijzen uit dat de prijs/prestatie van Python notebooks met DuckDB en polars aanmerkelijk beter is dan Databricks/Spark: de transformaties kunnen met dezelfde snelheid worden uitgevoerd maar tegen factor 5 tot 8 lagere <em>compute</em> kosten. Blijf dit periodiek monitoren, naarmate het volume en aantal van de workloads groeit. Doe dit ook voor de geleidelijke ingebruikname van andere open source technologieën.</li>
+<li><strong>Werkbaarheid voor ontwikkelteams.</strong> Evalueer periodiek hoe data engineering teams het werken met Fabric vs.&nbsp;de open source stack ervaren. Weeg werkplezier en persoonlijke voorkeuren van de data teams mee in technologie- en migratiekeuzes.</li>
+</ol>
+</section>
+<section id="kies-consequent-voor-open-standaarden-en-programmeertalen" class="level3 unnumbered unlisted page-columns page-full">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="kies-consequent-voor-open-standaarden-en-programmeertalen">Kies consequent voor open standaarden en programmeertalen</h3>
+<ul>
+<li>Standaardiseer op elk niveau van de architectuur op open technologieën.</li>
+<li>Sla tabulaire data en geodata op in open formaten (Apache Parquet en GeoParquet).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
+<li>Gebruik Delta Lake als open tabelformaat zolang met Fabric wordt gewerkt omdat dit het meest effectief en handig in gebruik is binnen de Microsoft stack.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Deze keuze heeft een beperkte leveranciersafhankelijkheid tot gevolg: het is relatief eenvoudig om op termijn naar een ander open tabelformaat te migreren wanneer daartoe de keuze is gemaakt.</li>
+<li>Gebruik bij voorkeur Python notebooks met DuckDB en polars voor transformaties.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Daarmee zijn de data engineering pipelines vanaf het begin minimaal afhankelijk van Fabric en kunnen ze op termijn makkelijk gemigreerd worden naar een ander dataplatform.</li>
+<li>Vermijd leverancierspecifieke dialecten zoals T-SQL. Dat voorkomt dat logica van de dataverwerking vastzit in gesloten Microsoft-systemen en houdt code overdraagbaar. Deze aanpak sluit aan bij Fabric OneLake, dat Apache Parquet en Delta Lake gebruikt.</li>
+<li>Beproef deze aanpak ook voor geodatatransformaties met DuckDB spatial en GeoParquet. Toets welke GIS-functies aanvullende componenten vereisen.</li>
+</ul>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Zie <a href="https://parquet.apache.org/">Apache Parquet</a> en <a href="https://geoparquet.org/">GeoParquet</a> specificaties voor details.</p></div><div id="fn2"><p><sup>2</sup>&nbsp;Conform documentatie <a href="https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-and-delta-tables">Microsoft Fabric</a>.</p></div><div id="fn3"><p><sup>3</sup>&nbsp;Conform documentatie <a href="https://learn.microsoft.com/en-us/fabric/data-engineering/using-python-experience-on-notebook">Microsoft Fabric</a>.</p></div></div><div style="page-break-after: always;"></div>
+</section>
+<section id="kies-open-koppelvlakken-voor-consumptie-en-beheer-van-data" class="level3 unnumbered unlisted page-columns page-full">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="kies-open-koppelvlakken-voor-consumptie-en-beheer-van-data">Kies open koppelvlakken voor consumptie en beheer van data</h3>
+<ul>
+<li>Ontwikkel en beheer de business intelligence (BI) laag (ook wel de <em>semantic layer</em> genoemd) in Power BI. Het belang van de <em>semantic layer</em> is enorm toegenomen met de komst van AI. Deze laag helpt agents de data goed te interpreteren. Volg de ontwikkeling van Apache Ossie<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> als nieuwe standaard, waarmee migratie naar een open source BI tool op termijn makkelijker wordt gemaakt.</li>
+<li>Ga uit van OpenLineage<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> als toekomstige standaard voor <em>data lineage</em> en metadata binnen het gehele platform. Verken het gebruik van OpenLineage-compatible tools zoals OpenMetaData en Marquez.</li>
+<li>Onderzoek het ontsluiten van data via APIs, met name de OData v4 standaard<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>, in combinatie met de DCAT standaard.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Hierbij kan geleidelijk worden aangesloten op het Federatief Datastelsel vanuit de Interbestuurlijke datastrategie (IBDS).</li>
+</ul>
+<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;<a href="https://ossie.apache.org/">Apache Ossie</a>.</p></div><div id="fn5"><p><sup>5</sup>&nbsp;<a href="https://openlineage.io/">OpenLineage</a> is een standaard voor het verzamelen en analyseren van data lineage.</p></div><div id="fn6"><p><sup>6</sup>&nbsp;<a href="https://www.odata.org/">OData</a>.</p></div><div id="fn7"><p><sup>7</sup>&nbsp;<a href="https://data.overheid.nl/ondersteuning/open-data/dcat">Data Catalog Vocabulary (DCAT)</a> is een metadatastandaard voor de beschrijving van datasets.</p></div></div></section>
+<section id="gefaseerd-toewerken-naar-digitale-soevereiniteit" class="level3 unnumbered unlisted page-columns page-full">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="gefaseerd-toewerken-naar-digitale-soevereiniteit">Gefaseerd toewerken naar digitale soevereiniteit</h3>
+<p>Dit rapport schetst een potentieel geleidelijk groeipad in drie fasen. Het is gericht op handelingsperspectieven en nadrukkelijk geen vastgesteld pad met vaste termijn en vaste beslismomenten.</p>
+<ol type="1">
+<li><strong>Fase 1: gebruik Fabric met zo min mogelijk Microsoft-specifieke componenten.</strong> Gebruik open engines en open formaten. Leg resterende afhankelijkheden vast in een beslissingslog, vergelijkbaar met <em>architectural decision records</em>, zodat bij een toekomstige migratie snel duidelijk is wat de migratielast is.</li>
+<li><strong>Fase 2: volledig open source dataplatform op Azure infrastructuur.</strong> Migreer, als de gemeenten daartoe besluiten, de hele data stack van Fabric naar een soeverein open source dataplatform. Dit betekent met name het gebruik van een nieuwe orchestrator zoals Dagster, en een open data lineage en metadata component zoals OpenMetaData of Marquez. Het platform draait nog wel binnen Microsoft Azure infrastructuur, met name Azure Kubernetes Service (AKS), Azure Data Lake Storage Gen2 (ADLS Gen2) en generieke functionaliteit op het gebied van identiteiten (EntraID) en beveiliging.</li>
+<li><strong>Soevereine cloud service provider.</strong> Migreer de onderliggende infrastructuur container- en cloudopslag naar een Nederlandse of Europese provider conform de architectuur van de Nederlandse rijksoverheid.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></li>
+</ol>
+<div class="no-row-height column-margin column-container"><div id="fn8"><p><sup>8</sup>&nbsp;<a href="https://pgdi.nl/groups/view/7d10e3c4-540d-4b20-ac04-d4011a6a90dc/architectuurraad-en-architectuurwerkgroepen/files/e512fb49-e271-4980-8edb-9c740e970c00">Ontwerp versie 0.9 Soevereine Overheidscloud</a>.</p></div><div id="fn9"><p><sup>9</sup>&nbsp;VNG, <a href="https://vng.nl/sites/default/files/2026-09/20260901-12-collectivisering-digitalisering-bijlage-2-common-ground-alv-30-september-2026.pdf">Op weg naar een gezamenlijke digitale basis voor gemeenten. Collectivisering Dienstverlening – Common Ground</a>, september 2026.</p></div><div id="fn10"><p><sup>10</sup>&nbsp;VNG, <a href="https://vng.nl/onderwerpen/federatief-datastelsel">Federatief datastelsel</a>, geraadpleegd december 2026.</p></div></div><p>Met dit rapport sluiten de gemeenten aan op de landelijke beweging richting collectief digitaliseren, Common Ground<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> en het Federatief Datastelsel<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>. Door kennis en ontwerpkeuzes beschikbaar te stellen, hoeft niet iedere gemeente opnieuw het wiel uit te vinden.</p>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="inleiding" class="level1 page-columns page-full" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Inleiding</h1>
+<section id="samenwerking-tussen-drie-gemeenten" class="level2 page-columns page-full" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="samenwerking-tussen-drie-gemeenten"><span class="header-section-number">1.1</span> Samenwerking tussen drie gemeenten</h2>
+<p>Het dataplatform is meer dan een technische voorziening. Het vormt het fundament onder de bredere digitale transitie van de gemeenten. Datagedreven werken, AI en het verbeteren van de dienstverlening zijn daarbij belangrijke ontwikkelrichtingen.</p>
+<p>De gemeenten Hoeksche Waard, Nissewaard en Voorne aan Zee zijn gezamenlijk gestart met de ontwikkeling van een dataplatform op basis van Microsoft Fabric. In de verdere uitwerking heeft de gemeente Hoeksche Waard ervoor gekozen haar dataplatform op een ander platform voort te zetten. De samenwerking en kennisdeling tussen de drie gemeenten blijven daarbij waardevol. Dat gemeenten verschillende platformkeuzes kunnen maken en toch kennis en dataproducten blijven uitwisselen, onderstreept de kern van dit rapport. De gemeenten koppelen de technische inrichting vanaf het begin aan een gedeelde werkwijze, zodat:</p>
+<ul>
+<li>de gemeenten kennis delen;</li>
+<li>dataproducten onderling uitwisselbaar zijn;</li>
+<li>teams vervangbaar en flexibel inzetbaar blijven.</li>
+</ul>
+<p>Een belangrijk uitgangspunt is het borgen van digitale soevereiniteit: het vermogen van gemeenten om autonoom regie te voeren over hun data, algoritmes en technologische keuzes, zonder structurele afhankelijkheid van één leverancier of platform. Dat is een ontwikkelopgave: de gemeenten maken steeds een bewuste afweging tussen functionaliteit, kosten, beheerbaarheid, continuïteit en leveranciersafhankelijkheid. Microsoft Fabric is een bewuste keuze voor wat nu werkt: het sluit aan bij de huidige kennis en beheermogelijkheden van de gemeenten. De technologie is wel een middel en geen doel op zich. De gemeenten bepalen daarom ook wat nodig is om in de toekomst zelfstandig te blijven. De gemeenten nemen daarom vanaf de start een migratiestrategie mee in het ontwerpproces. Deze strategie biedt een onderbouwde routekaart om afhankelijkheidsrisico’s (zoals leveranciersafhankelijkheid) te beheersen. Dat is nodig wanneer technologie verandert, licentiekosten sterk stijgen of Microsoft de strategie rond Fabric wijzigt.</p>
+<p>De gemeenten maken bewuste ontwerpkeuzes over de technologische componenten. Is er een open source alternatief beschikbaar? Wat kost migratie bij een overstap? Welke keuzes beperken overdraagbaarheid of hergebruik? Welke versterken samenwerking?</p>
+<p>Het doel is een gedragen en vastgesteld document met de ontwerpkeuzes, inclusief hun impact op migratie en beheer. Waar mogelijk delen de gemeenten de resultaten van dit traject met andere overheden via publicatie op het VNG-platform en hun eigen kanalen, zodat ook anderen kunnen profiteren van deze aanpak. Dit sluit aan op de landelijke beweging richting collectief digitaliseren, Common Ground<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> en het Federatief Datastelsel<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a>. Door kennis en ontwerpkeuzes beschikbaar te stellen, hoeft niet iedere gemeente opnieuw het wiel uit te vinden.</p>
+<div class="no-row-height column-margin column-container"><div id="fn11"><p><sup>11</sup>&nbsp;VNG, <a href="https://vng.nl/sites/default/files/2026-09/20260901-12-collectivisering-digitalisering-bijlage-2-common-ground-alv-30-september-2026.pdf">Op weg naar een gezamenlijke digitale basis voor gemeenten. Collectivisering Dienstverlening – Common Ground</a>, september 2026.</p></div><div id="fn12"><p><sup>12</sup>&nbsp;VNG, <a href="https://vng.nl/onderwerpen/federatief-datastelsel">Federatief datastelsel</a>, geraadpleegd december 2026.</p></div></div></section>
+<section id="minimale-afhankelijkheid-van-leveranciers-by-design" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="minimale-afhankelijkheid-van-leveranciers-by-design"><span class="header-section-number">1.2</span> Minimale afhankelijkheid van leveranciers <em>by design</em></h2>
+<p>Het vroegtijdig ontwerpen van een exitstrategie biedt drie strategische voordelen: </p>
+<ul>
+<li><strong>Risicobeheersing:</strong> grip op leveranciersafhankelijkheid en behoud van digitale soevereiniteit. De gemeenten voorkomen ongewenste afhankelijkheid van één leverancier of gesloten platform.</li>
+<li><strong>Bewuste ontwerpkeuzes:</strong> directe afweging van technische voordelen versus toekomstige migratiekosten en herbruikbaarheid van componenten.</li>
+<li><strong>Intergemeentelijke continuïteit:</strong> stabiliteit en uitwisselbaarheid, óók als technologie verandert of gemeenten verschillende keuzes maken in hun doorontwikkeling.</li>
+</ul>
+<p>Door ontwerpkeuzes te koppelen aan migratie-impact pakken de gemeenten zelf de regie en bepalen zij hun eigen koers voor hun data-infrastructuur.</p>
+</section>
+<section id="vraagstelling" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="vraagstelling"><span class="header-section-number">1.3</span> Vraagstelling</h2>
+<p>De gemeenten maken binnen Fabric keuzes over het ontsluiten, verwerken, opslaan en presenteren van data. Wij verdelen deze keuzes in twee categorieën:</p>
+<ol type="1">
+<li><strong>Interoperabiliteit kritische keuzes:</strong> keuzes die bepalen of gemeenten elkaars werk kunnen overnemen, tooling herkenbaar blijft, code en modellen overdraagbaar zijn, en teams uitwisselbaar kunnen werken. Deze keuzes raken direct aan herbruikbaarheid, uitwisselbaarheid en digitale soevereiniteit binnen en tussen gemeenten.</li>
+<li><strong>Keuzes die de gemeenten wél binnen Fabric moeten maken, maar níet direct raken aan interoperabiliteit:</strong> keuzes die vooral gaan over performance, beheer, kosten, teamvoorkeuren of functioneel gemak, en die geen gevolgen hebben voor samenwerking of overdraagbaarheid. Wel kunnen ze invloed hebben op toekomstig beheer of de mate waarin hergebruik platformonafhankelijk kan worden ingericht.</li>
+</ol>
+</section>
+<section id="leeswijzer" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="leeswijzer"><span class="header-section-number">1.4</span> Leeswijzer</h2>
+<p><a href="#sec-lakehouse" class="quarto-xref">Hoofdstuk&nbsp;2</a> beschrijft een referentiearchitectuur voor een dataplatform op basis van de lakehouse architectuur. Dit hoofdstuk beschrijft de componenten, legt uit welke standaarden belangrijk zijn en toont hoe een referentie-implementatie met open source componenten eruitziet. <a href="#sec-fabric-lakehouse" class="quarto-xref">Hoofdstuk&nbsp;3</a> beschrijft hoe een lakehouse implementatie op Fabric eruitziet en licht de opties en keuzes toe. <a href="#sec-discussie-aanbeveling" class="quarto-xref">Hoofdstuk&nbsp;4</a> beschrijft hoe de gemeenten Fabric kunnen gebruiken, zodat ze op termijn kunnen overstappen naar data interoperabiliteit en digitale soevereiniteit.</p>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="sec-lakehouse" class="level1 page-columns page-full" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Lakehouse referentiearchitectuur</h1>
+<section id="de-evolutie-van-dataplatformen" class="level2 page-columns page-full" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="de-evolutie-van-dataplatformen"><span class="header-section-number">2.1</span> De evolutie van dataplatformen</h2>
+<p>De manier waarop organisaties hun data opslaan en analyseren heeft zich in de afgelopen decennia in drie generaties ontwikkeld.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> Elke generatie loste een probleem van de vorige op, maar introduceerde daarbij ook weer nieuwe uitdagingen. Deze ontwikkeling helpt om de keuzes rond Microsoft Fabric te plaatsen.</p>
+<div class="no-row-height column-margin column-container"><div id="fn13"><p><sup>13</sup>&nbsp;Armbrust et al.&nbsp;(2021), <a href="https://vldb.org/cidrdb/papers/2021/cidr2021_paper17.pdf">The Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Analytics</a>.</p></div></div><p>De <strong>eerste generatie</strong>, het datawarehouse, ontstond toen organisaties hun gegevens gestructureerd wilden ontsluiten voor rapportages en managementinformatie. Organisaties harmoniseerden alle data volgens strikte regels en laadden die in één centrale, gesloten database. Dat werkte voor tabulaire data, maar opschalen werd al snel duur. Bovendien kon dit type systeem niet omgaan met de groeiende hoeveelheid ongestructureerde data, zoals vrije tekst, beeld en geluid.</p>
+<p>De <strong>tweede generatie</strong> voegde daarom een datalake toe: een goedkope, flexibele opslagplaats voor alle ruwe data, gestructureerd en ongestructureerd. Een datalake was destijds minder betrouwbaar en minder snel voor klassieke rapportages. Het oude datawarehouse bleef daarom nodig. Organisaties draaiden zo twee systemen naast elkaar. Dat maakte de architectuur complex en foutgevoelig: organisaties kopieerden data voortdurend heen en weer. Dat leidde tot verouderde gegevens, dubbele administratie en onduidelijkheid over de juiste versie.</p>
+<p>De <strong>derde generatie</strong>, het lakehouse, combineert de eigenschappen van beide eerdere generaties in één platform. Een softwarelaag boven op de goedkope opslag van een datalake geeft dat datalake de betrouwbaarheid, snelheid en beheersbaarheid die voorheen alleen een datawarehouse bood. Een apart, tweede systeem is niet meer nodig. Rapportages, data science en kunstmatige intelligentie werken rechtstreeks op dezelfde data, opgeslagen in open, niet-merkgebonden formaten. Deze combinatie van eenvoud, lage kosten en open standaarden vormt het uitgangspunt voor dit rapport.</p>
+<p>Samengevat ontwikkelen dataplatformen zich van gesloten en monolithisch (eerste generatie), via flexibel maar gefragmenteerd (tweede generatie), naar geïntegreerd en modulair op basis van open standaarden (derde generatie: het lakehouse).</p>
+<p><img src="images/generations-data-platforms.png" class="img-fluid"></p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Eerste generatie</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Tweede generatie</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Derde generatie</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p><strong>Het datawarehouse (DWH)</strong></p>
+<ul>
+<li><strong>Architectuur:</strong> Strikte ETL-processen (Extract, Transform, Load) laadden data uit operationele bronsystemen rechtstreeks in een gecentraliseerd, relationeel datawarehouse voor Business Intelligence (BI) en rapportages.</li>
+<li><strong>Ontwerpprincipes:</strong>
+<ul>
+<li>Sterke koppeling: Rekenkracht (<em>compute</em>) en opslag (<em>storage</em>) waren onlosmakelijk met elkaar verbonden, meestal op specifieke on-premises hardware.</li>
+<li>Schema-on-write &amp; Gesloten formaten: Systemen vereisten strikt gestructureerde data in een propriëtair (gesloten) databaseformaat, voordat die data bruikbaar was.</li>
+</ul></li>
+<li><strong>Beperkingen:</strong> Opschalen bij grote hoeveelheden data was kostbaar. Daarnaast was deze architectuur ongeschikt voor ongestructureerde of semi-gestructureerde data (zoals video, audio en tekst), waarvan de hoeveelheid snel toenam.</li>
+</ul>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p><strong>Datalake als landingzone voor het datawarehouse</strong></p>
+<ul>
+<li><strong>Architectuur:</strong> Om de kosten te drukken en ongestructureerde data op te vangen, introduceerde men het datalake (eerst Hadoop, later cloud opslag zoals AWS S3). Omdat datalakes destijds echter geen ACID-transacties boden en slecht presteerden op SQL, bleef een datawarehouse noodzakelijk. Dit leidde tot een complexe ‘twee-laagse’ (two-tier) architectuur: alle ruwe data ging eerst naar het datalake, waarna extra ETL-pipelines een select deel kopieerden naar een downstream datawarehouse (zoals Redshift of Snowflake) voor BI.</li>
+<li><strong>Ontwerpprincipes:</strong>
+<ul>
+<li>Ontkoppeling van compute en storage: Vooral in de cloud scheidden organisaties opslag van rekenkracht, wat flexibeler schalen mogelijk maakte.</li>
+<li>Schema-on-read &amp; Open formaten: Organisaties sloegen data in ruwe vorm op in open bestandsformaten (zoals Apache Parquet of ORC).</li>
+</ul></li>
+<li><strong>Beperkingen:</strong> Hoge complexiteit door dubbele administratie. Dit leidde vaak tot data staleness (verouderde data in het warehouse), betrouwbaarheidsproblemen bij het synchroon houden van beide systemen, en gefragmenteerde tooling (BI werkte op het warehouse, terwijl data science/machine learning direct op het onbetrouwbare datalake moest werken).</li>
+</ul>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p><strong>Lakehouse architectuur</strong></p>
+<ul>
+<li><strong>Architectuur:</strong> De lakehouse-architectuur elimineert de noodzaak voor een aparte datawarehouse-laag bovenop het datalake. Het combineert de beheersbaarheid en SQL-prestaties van een datawarehouse met de lage kosten en flexibiliteit van een datalake in één enkel platform.</li>
+<li><strong>Ontwerpprincipes:</strong>
+<ul>
+<li>Transactionele metadatalaag op open opslag: Een open beheersoftwarelaag (zoals Delta Lake of Apache Iceberg) direct op goedkope cloud object storage geeft het datalake warehouse-functies. Voorbeelden zijn ACID-transacties, datagovernance, versiebeheer (time-travel) en schema-enforcement.</li>
+<li>Direct-Access &amp; Geünificeerd platform: Traditionele BI (met SQL-prestaties dankzij caching en indexering) en data science en Machine Learning (ML) workloads werken rechtstreeks op dezelfde, open opslaglaag. Datakopieën of downstream warehouses zijn niet meer nodig.</li>
+</ul></li>
+<li><strong>Beperkingen:</strong> Dit is een relatief nieuwe architectuur. Dat heeft geleid tot een groot aantal tools en technieken. Sinds enkele jaren convergeert de lakehouse architectuur naar een set van open standaarden en open source componenten. Dit is het startpunt van dit rapport.</li>
+</ul>
+</div>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="definitie-van-een-lakehouse" class="level2 page-columns page-full" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="definitie-van-een-lakehouse"><span class="header-section-number">2.2</span> Definitie van een lakehouse</h2>
+<p>De lakehouse architectuur is op dit moment een veel gebruikte (3e generatie) architectuur voor een data- en analyseplatform. Het platform ondersteunt een breed scala aan databronnen, formaten en verwerkingen. Gebruikers kunnen hun data inladen, opslaan, verwerken en analyseren in een veilige digitale werkomgeving. Hoewel veel organisaties de lakehouse-oplossing gebruiken, bestaat er geen ‘officiële’ referentiearchitectuur voor een lakehouse.</p>
+<p>Schneider et al.&nbsp;(2024)<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> bieden een overzicht van de lakehouse-architectuur. We vatten deze samen in de functionele kenmerken op het gebied van opslag &amp; bestandsformaten, en ondersteuning van analytische workloads.</p>
+<div class="no-row-height column-margin column-container"><div id="fn14"><p><sup>14</sup>&nbsp;<a href="https://link.springer.com/article/10.1007/s42979-024-02737-0">The Lakehouse: State of the Art on Concepts and Technologies</a>.</p></div></div><section id="kenmerken-opslag-en-bestandsformaten" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="kenmerken-opslag-en-bestandsformaten"><span class="header-section-number">2.2.1</span> Kenmerken opslag en bestandsformaten</h3>
+<ol type="1">
+<li><strong>Ontkoppelde rekenkracht (Compute) en opslag (Storage):</strong> De architectuur moet verwerkingsclusters strikt isoleren van de persistente opslaglaag. Dit maakt onafhankelijke elastische schaling van CPU en geheugen mogelijk voor tijdelijke (<em>transient</em>) workloads. Er is dan geen over-provisioning en er wordt niet onnodig betaald voor ongebruikte rekenkracht.</li>
+<li><strong>Schaalbaar, kostenefficiënt opslagplatform:</strong> De opslaglaag moet draaien op schaalbare, kosteneffectieve gedistribueerde bestandssystemen (bijv. HDFS) of cloud-native objectopslag (bijv. Amazon S3, Azure Blob Storage). Deze systemen verwerken heterogene data op petabyte-schaal.</li>
+<li><strong>Open en gestandaardiseerde dataformaten:</strong> Het platform moet data opslaan in open, niet-merkgebonden bestandsformaten (bijv. Apache Parquet, Apache ORC, Apache Avro). Dit voorkomt <em>vendor lock-in</em> en geeft diverse query-engines toegang tot dezelfde data.</li>
+<li><strong>Tabulaire en kolomgebaseerde lay-outs:</strong> Het platform moet data structureren in een opgedeelde (<em>chunked</em>), kolomgebaseerde (<em>columnar</em>) lay-out voor analytische efficiëntie. Ingebedde metadata (zoals min/max-statistieken per bestandsblok) optimaliseert filter <em>push-downs</em>, vectorisatie en het overslaan van data (<em>data skipping</em>) tijdens query-uitvoering.</li>
+</ol>
+</section>
+<section id="kenmerken-ondersteuning-voor-analytische-workloads" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="kenmerken-ondersteuning-voor-analytische-workloads"><span class="header-section-number">2.2.2</span> Kenmerken ondersteuning voor analytische workloads</h3>
+<ol start="5" type="1">
+<li><strong>Transactionele integriteit &amp; ACID-garanties:</strong> De architectuur moet ACID-eigenschappen (Atomiciteit, Consistentie, Isolatie, Duurzaamheid) afdwingen via een metadata-/transactiebeheerlaag. Dit voorkomt datacorruptie tijdens gelijktijdige lees- en schrijfbewerkingen en biedt stabiele relationele semantiek.</li>
+<li><strong>Schema-handhaving en -evolutie:</strong> Het platform moet binnenkomende data bij het schrijven valideren tegen strikte tabelschema’s. Dit garandeert de datakwaliteit voor downstream Business Intelligence (BI). Tegelijkertijd moet het schema-evolutie ondersteunen (bijv. het toevoegen/hernoemen van kolommen) zonder dat volledige tabelherschrijvingen nodig zijn.</li>
+<li><strong>Toegankelijkheid voor multi-paradigma engines (SQL &amp; programmatische API’s):</strong>
+<ul>
+<li><em>Voor rapportage/OLAP:</em> Het systeem moet geoptimaliseerde SQL-query-interfaces bieden om traditionele BI-tools en dashboards te bedienen met korte responstijden.</li>
+<li><em>Voor geavanceerde analyses (ML/Data Mining):</em> Het platform moet directe bestandstoegang toestaan en native programmatische Dataframe-API’s (bijv. Spark, Python/Pandas, R) ondersteunen, zodat data scientists efficiënt machine learning-modellen kunnen trainen zonder serialisatie-knelpunten.</li>
+</ul></li>
+<li><strong>Geünificeerde streaming- en batchverwerking:</strong> het opslag- en tabelformaat moet hoogfrequente streaming-inserts met lage latentie (<em>appends</em> en <em>upserts</em>) kunnen verwerken, naast omvangrijke historische batch-updates, zonder lezers te blokkeren of prestaties te verminderen.</li>
+</ol>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="kwaliteitseisen" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="kwaliteitseisen"><span class="header-section-number">2.3</span> Kwaliteitseisen</h2>
+<p>Naast bovengenoemde functionele kenmerken definiëren wij overkoepelende kwaliteitseisen voor een lakehouse. Deze eisen richten zich op de vijf systemische uitdagingen van conventionele 2-laags (<em>2-tier</em>) data-architecturen, waarin een onafhankelijk datalake en datawarehouse parallel draaien.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Eenvoud</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Lage TCO</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Efficiëntie</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Dataconsistentie</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">Betrouwbaarheid</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<section id="architecturale-eenvoud-onderhoudbaarheid" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="architecturale-eenvoud-onderhoudbaarheid">Architecturale eenvoud &amp; onderhoudbaarheid</h4>
+<ul>
+<li><em>Uitdaging:</em> Conventionele architecturen vereisen afzonderlijke datalakes en bedrijfseigen (<em>proprietary</em>) datawarehouses die parallel werken. Dat leidt tot een complexe infrastructuur en hoge onderhoudskosten.</li>
+<li><em>Eis:</em> Het platform moet opslag en metadatabeheer consolideren in één architecturale laag. Het moet de noodzaak wegnemen om afzonderlijke polyglotte query-engines en infrastructuursilo’s te onderhouden. Dat verkleint het risico op software- en systeemfouten.</li>
+</ul>
+</section>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<section id="lage-total-cost-of-ownership-tco" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="lage-total-cost-of-ownership-tco">Lage Total cost of ownership (TCO)</h4>
+<ul>
+<li><em>Uitdaging:</em> Dubbele systemen leiden tot hoge operationele kosten door redundante rekenkracht (<em>compute</em>), licenties voor bedrijfseigen warehouse-engines en hoog resourceverbruik.</li>
+<li><em>Eis:</em> Het systeem moet de totale eigendomskosten (TCO) optimaliseren door goedkope objectopslag te gebruiken voor alle fasen van de datalevenscyclus. De compute-infrastructuur moet tijdelijk (<em>transient</em>) zijn en naar nul schalen wanneer geen query’s draaien.</li>
+</ul>
+</section>
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<section id="efficiëntie-1" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="efficiëntie-1">Efficiëntie</h4>
+<ul>
+<li><em>Uitdaging:</em> Analytische processen in 2-laags opstellingen zijn traag. Pas na extractie uit het datalake, transformatie en laden in het datawarehouse kunnen zakelijke gebruikers er query’s op uitvoeren.</li>
+<li><em>Eis:</em> Het systeem moet de end-to-end datalatentie (<em>Time-to-Insight</em>) minimaliseren door query’s direct uit te voeren op data die in de open lakehouse-opslaglaag binnenkomt. Het moet de noodzaak voor datatussenstappen (<em>staging</em>) tussen platforms elimineren.</li>
+</ul>
+</section>
+</div>
+<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
+<section id="dataconsistentie-1" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="dataconsistentie-1">Dataconsistentie</h4>
+<ul>
+<li><em>Uitdaging:</em> Parallelle systemen dwingen tot redundante opslag van meerdere kopieën van dezelfde dataset op beide platforms. Dat leidt tot <em>data drift</em>, synchronisatieproblemen en versieconflicten.</li>
+<li><em>Eis:</em> De architectuur moet een <em>Single Source of Facts</em> afdwingen. Alle workloads (BI, Streaming, AI) moeten dezelfde fysieke bestanden lezen. Dat borgt data-integriteit, consistency en identieke queryresultaten, ongeacht de clientapplicatie.</li>
+</ul>
+</section>
+</div>
+<div id="tabset-2-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-5-tab">
+<section id="betrouwbaarheid-van-data-en-governance" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="betrouwbaarheid-van-data-en-governance">Betrouwbaarheid van data en governance</h4>
+<ul>
+<li><em>Uitdaging:</em> Het synchroniseren van data tussen een afzonderlijk lake en warehouse vereist complexe, kwetsbare ETL/ELT-pipelines. Deze pipelines zijn foutgevoelig. Daardoor raakt de herkomst van data (<em>data lineage</em>) onduidelijk en zijn statistieken verouderd of onbetrouwbaar.</li>
+<li><em>Eis:</em> Het systeem moet datatransities abstraheren via uniforme tabelformaten (zoals Iceberg, Delta of Hudi) met ingebouwde <em>time-travel</em>, auditlogs en dataversionering. Het platform moet centraal beveiligings- en governancebeleid rechtstreeks afdwingen op de opslag- en tabellaag. Dat elimineert foutmodi bij datasynchronisatie en vergroot de nalevingstransparantie (<em>compliance</em>).</li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="open-standaarden" class="level2 page-columns page-full" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="open-standaarden"><span class="header-section-number">2.4</span> Open standaarden</h2>
+<p>Digitale soevereiniteit begint bij de taal en het formaat waarin organisaties data vastleggen en uitwisselen. Zolang een organisatie afhankelijk is van de gesloten, merkgebonden formaten van één leverancier, is haar data ‘opgesloten’. Overstappen naar een andere partij betekent dan een kostbaar en risicovol migratietraject. Open standaarden draaien deze afhankelijkheid om. Een open standaard is een publiek gedocumenteerde, niet-merkgebonden afspraak over hoe data wordt opgeslagen, beschreven en getransporteerd. Meerdere leveranciers en open source projecten ondersteunen dezelfde afspraak. Daardoor kunnen verschillende tools dezelfde data lezen en bewerken, zonder dubbele kopieën en zonder vertaalslagen.</p>
+<p>Het is goed om het verschil tussen een open standaard en een open source software te maken. Een open standaard heeft vaak een referentie implementatie die open source is. Dit is echter niet altijd het geval. Omgekeerd kunnen open source projecten <em>niet</em> gebaseerd zijn op open standaarden. Studies wijzen uit dat open standaarden en open source software belangrijk zijn in het doorbreken van marktmacht van leveranciers. Dat wil zeggen: meer open standaarden en open source hebben vaak betere marktwerking tot gevolg, en dus lagere prijzen en minder leveranciersafhankelijkheid.</p>
+<p>Daarnaast is het vaak het geval dat een open source project door commerciële bedrijven wordt gesponsord. Een voorbeeld hiervan is de overname van DuckDB Labs door Amazon in augustus van dit jaar. Het feit dat een commercieel bedrijf veel zeggenschap krijgt over een open source project is niet per se slecht. In het geval van DuckDB, hebben de oprichters vanaf het begin een onderscheid gemaakt tussen DuckDB Foundation (de stichting die de open source code beheert) en DuckDB Labs (het bedrijf dat DuckDB commercieel exploiteert). Een toekomstig succes van Amazon met DuckDB Labs kan juist een positieve invloed hebben: DuckDB als technologie wordt dan breed gebruikt waarmee het open source project grote kritische massa krijgt en daarmee beter in staat is continuïteit te waarborgen.</p>
+<p><a href="https://www.data-landscape.com/">data-landscape.com</a> geeft een overzicht van de belangrijkste talen en formaten voor data, geordend naar de functies <em>definitie</em>, <em>opslag</em>, <em>verplaatsing</em>, <em>transformatie</em>, <em>vindbaarheid</em> en <em>beheer</em>. Het overzicht toont de standaarden en componenten waaruit organisaties kunnen kiezen voor hun ‘data stack’: de standaarden, formaten en protocollen <em>rondom</em> de data. Die standaarden bepalen of data herbruikbaar, uitwisselbaar en overdraagbaar is. Voor de gemeenten zijn open standaarden daarmee de kern van de exitstrategie. Ze maken het mogelijk om componenten te vervangen, teams uit te wisselen en op termijn van platform te wisselen. De gemeenten hoeven de data dan niet opnieuw op te bouwen.</p>
+<p>Voor dit traject beperken we ons tot de open standaarden die relevant zijn voor de opslag en verwerking van tabulaire data binnen een lakehouse. We onderscheiden de volgende lagen en de daarbij relevante standaarden in de kantlijn:</p>
+<ul>
+<li><strong>Query engine</strong><a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> — de motor die de data daadwerkelijk bevraagt en bewerkt, hetzij met SQL-queries, hetzij met dataframe-bewerkingen. De keuze van engine bepaalt in belangrijke mate hoe data engineers werken, alsook de performance en kosten.</li>
+<li><strong>Catalogus- en tabelformaat</strong><a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> — de laag die losse bestanden logisch samenbrengt tot datasets en tabellen, en die functies als transacties, versiebeheer en schema-evolutie mogelijk maakt. Dit is de laag die het datalake ‘warehouse-waardig’ maakt.</li>
+<li><strong>Bestandsformaat voor opslag</strong><a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> — de manier waarop tabulaire data fysiek wordt gecodeerd en op schijf wordt weggeschreven.</li>
+<li><strong>Geheugenformaat</strong><a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> — de manier waarop data in het werkgeheugen (RAM) wordt georganiseerd tijdens verwerkingen zorgt ervoor dat verschillende engines data snel en zonder conversie kunnen uitwisselen.</li>
+<li><strong>Database­connectiviteit</strong><a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> — de afspraak over hoe tabulaire data over een netwerk wordt getransporteerd tussen systemen.</li>
+<li><strong>Data lineage</strong><a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> — standaard voor het genereren, verzamelen en analyseren van data lineage.</li>
+<li><strong>Telemetrie</strong><a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> — standaard voor het genereren, verzamelen en analyseren van logs en operationele data van systemen.</li>
+</ul>
+<div class="no-row-height column-margin column-container"><div id="fn15"><p><sup>15</sup>&nbsp;<a href="https://datafusion.apache.org/">Apache DataFusion</a>, <a href="https://spark.apache.org/">Apache Spark</a>, <a href="https://duckdb.org/">DuckDB</a> en <a href="https://pola.rs">polars</a>.</p></div><div id="fn16"><p><sup>16</sup>&nbsp;<a href="https://iceberg.apache.org/">Apache Iceberg</a>, <a href="https://hudi.apache.org/">Apache Hudi</a>, <a href="https://delta.io/">Delta Lake</a>, <a href="https://ducklake.select">DuckLake</a> en <a href="https://lance.org/">Lance</a>.</p></div><div id="fn17"><p><sup>17</sup>&nbsp;<a href="https://parquet.apache.org/">Apache Parquet</a>, <a href="https://orc.apache.org/docs/">Apache Orc</a> en <a href="https://lance.org/">Lance</a>.</p></div><div id="fn18"><p><sup>18</sup>&nbsp;<a href="https://arrow.apache.org/">Apache Arrow</a>.</p></div><div id="fn19"><p><sup>19</sup>&nbsp;<a href="https://arrow.apache.org/adbc/current/index.html">Arrow Database Connectivity (ADBC)</a>.</p></div><div id="fn20"><p><sup>20</sup>&nbsp;<a href="https://openlineage.io/">OpenLineage</a>.</p></div><div id="fn21"><p><sup>21</sup>&nbsp;<a href="https://opentelemetry.io/">OpenTelemetry</a>.</p></div></div><p>Deze standaarden hebben gemeen dat ze <em>column-oriented</em> zijn: ze organiseren data per kolom in plaats van per rij. Dat versnelt analytische bewerkingen op grote datasets. De lagen sluiten op elkaar aan: Parquet voor kolomgeoriënteerde opslag, Arrow in het geheugen en ADBC over het netwerk. Zo ontstaat een samenhangend, open fundament waarop verschillende query-engines uitwisselbaar werken.</p>
+<p>Verschillende leveranciers bieden een centrale, geüniformeerde datagovernance-laag boven op de open catalogus- en tabelformaten. Databricks heeft hiervoor <a href="https://www.unitycatalog.io/">Unity catalog</a>, Microsoft biedt dit met <a href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview">OneLake</a>. Beiden ondersteunen Apache Iceberg en Delta Lake.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a>.</p>
+<div class="no-row-height column-margin column-container"><div id="fn22"><p><sup>22</sup>&nbsp;Databricks, <a href="https://docs.databricks.com/aws/en/tables/managed">Unity Catalog managed tables for Delta Lake and Apache Iceberg</a>, 22 september 2026; Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview">What is OneLake?</a>, 23 augustus 2026.</p></div></div></section>
+<section id="componenten-van-een-lakehouse-platform" class="level2 page-columns page-full" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="componenten-van-een-lakehouse-platform"><span class="header-section-number">2.5</span> Componenten van een lakehouse platform</h2>
+<p><img src="images/srdp-component-view.png" class="img-fluid"></p>
+<p>Om de referentiearchitectuur concreet te maken, beschrijven we een bestaande referentie-implementatie die volledig op open source draait: het <strong>Single-Repo Data Platform (SRDP)</strong>.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> SRDP laat zien hoe open source componenten de functies van een lakehouse-platform invullen en samen één geheel vormen. We lichten de belangrijkste bouwstenen toe.</p>
+<div class="no-row-height column-margin column-container"><div id="fn23"><p><sup>23</sup>&nbsp;SRDP – Single-Repo Data Platform, <a href="https://docs.srdphub.com/">documentatie</a> en <a href="https://srdphub.com/">projectsite</a>. SRDP is een open source referentieplatform waarin de hier beschreven componenten als één samenhangend dataplatform zijn uitgewerkt.</p></div></div><section id="orchestratie" class="level3 page-columns page-full" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="orchestratie"><span class="header-section-number">2.5.1</span> Orchestratie</h3>
+<p>Een orchestrator stuurt de kern van de dataverwerking aan. Deze component bepaalt welke bewerkingen in welke volgorde en op welk moment draaien. SRDP gaat hierbij uit van de principes van <strong>functionele benadering van data engineering</strong> en <strong>software-defined assets</strong> (zie kader). <strong>Dagster</strong> is een van de meest gebruikte open source orchestrators die deze principes heeft geïmplementeerd en wordt daarom binnen SRDP gebruikt. Dagster maakt een strikte scheiding tussen de gebruikerscode (de pipelines), de webinterface en de achtergrondprocessen die planningen en triggers afhandelen. Deze scheiding maakt het mogelijk om pipeline-code onafhankelijk te updaten en te isoleren.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Een functionele benadering van data engineering met software-defined assets">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Opmerking</span>Een functionele benadering van data engineering met software-defined assets
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Een <strong>functionele benadering van data engineering</strong> gaat uit van het paradigma van functioneel programmeren. Alle transformaties op de data worden uitgevoerd met behulp van pure functies, d.w.z. dat elke functie:</p>
+<ul>
+<li>expliciet aangeeft welke argumenten het als input nodig heeft;</li>
+<li>bij dezelfde input dezelfde output genereert;</li>
+<li>geen verborgen bijwerkingen (<em>side effects</em>) heeft;</li>
+<li>geen gedeelde, veranderlijke globale toestand (<em>state</em>).</li>
+</ul>
+<p>De functionele benadering sluit aan bij het concept van <strong>software-defined assets (SDA)</strong>, waarin alle datasets en -producten op een declaratieve manier worden gedefinieerd. Dit in tegenstelling tot eerste generatie orchestrators, die uitgaan van procedurele, taakgerichte scripts.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a></p>
+<p>De combinatie van functioneel programmeren en SDA maakt het makkelijker om afhankelijkheden tussen de verschillende transformaties te onderhouden. Afhankelijkheden worden automatisch afgeleid uit functieparameters of codestructuren. Hiermee kan de <em>directed acyclic graph</em> automatisch worden gegenereerd (en hoeft dus niet meer met de hand worden bijgehouden).</p>
+<p>Daarnaast is het makkelijker om de gehele data pipeline te reconciliëren: in plaats van volledige pipelines op een blinde timer te laten draaien, vergelijkt de orchestrator de gedeclareerde asset-toestand met de werkelijke opgeslagen toestand om ontbrekende partities, verouderde data of stroomopwaartse afwijkingen (drift) te herstellen. Herberekeningen kunnen granulair worden gedaan: individuele data-assets kunnen onafhankelijk van elkaar worden gematerialiseerd, getest of achteraf worden gevuld (<em>backfilling</em>).</p>
+</div>
+</div>
+</div>
+<div class="no-row-height column-margin column-container"><div id="fn24"><p><sup>24</sup>&nbsp;Zie <a href="https://www.rilldata.com/blog/the-rise-of-the-declarative-data-stack">The Rise of the Declarative Data Stack</a> voor meer details.</p></div></div><p>In <a href="#sec-fabric-lakehouse" class="quarto-xref">Hoofdstuk&nbsp;3</a> zal een vergelijking van deze aanpak worden gemaakt in relatie tot Fabric Data Factory en Airflow, zijnde de twee orchestrators die het meest binnen Fabric worden gebruikt.</p>
+</section>
+<section id="transformatie-en-analyse" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="transformatie-en-analyse"><span class="header-section-number">2.5.2</span> Transformatie en analyse</h3>
+<p>Voor het bewerken, analyseren en modelleren van data gaat SRDP uit van Python-gebaseerde datapipelines. Hierin komen de open reken-engines uit <a href="#sec-lakehouse" class="quarto-xref">Hoofdstuk&nbsp;2</a> samen: Python-code voert transformaties uit met engines als DuckDB en polars, rechtstreeks op de open opslaglaag.</p>
+</section>
+<section id="opslag-tabelformaat-en-catalogus" class="level3" data-number="2.5.3">
+<h3 data-number="2.5.3" class="anchored" data-anchor-id="opslag-tabelformaat-en-catalogus"><span class="header-section-number">2.5.3</span> Opslag, tabelformaat en catalogus</h3>
+<p>DuckLake is de geprefereerde lakehouse-component, omdat het gebruik maakt van een transactionele database voor de catalogus en daarmee makkelijker is te implementeren in vergelijking tot Apache Iceberg of Delta Lake.</p>
+</section>
+<section id="publicatie-en-gebruik" class="level3 page-columns page-full" data-number="2.5.4">
+<h3 data-number="2.5.4" class="anchored" data-anchor-id="publicatie-en-gebruik"><span class="header-section-number">2.5.4</span> Publicatie en gebruik</h3>
+<p>Voor het ontwikkelen van rapporten, dashboards en andere informatieproducten gebruikt SRDP onder andere <strong>Marimo</strong> (interactieve notebooks), <strong>Streamlit</strong> of <strong>Shiny for Python</strong> (volwaardige apps). Rapportage is daarmee een integraal onderdeel van het platform en geen losstaande, handmatige stap. Toegang tot het lakehouse gebeurt zoveel mogelijk via APIs. Om de toegang tot het lakehouse te standaardiseren, gaat SRDP uit van gestandaardiseerde REST APIs.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> Nu zijn er verschillende soorten APIs: afhankelijk van de context, domein of industrie zijn hiervoor vaak standaarden afgesproken. <strong>Open Data Protocol (OData) v4</strong><a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> is een open protocol voor het bouwen en gebruiken van REST-API’s voor secundair gebruik. OASIS heeft het gestandaardiseerd, en het is goedgekeurd als ISO/IEC-standaard. Het definieert uniform en leverancieronafhankelijk hoe afnemers data opvragen, filteren, pagineren en van metadata voorzien en wordt onder meer gebruikt door het CBS. Aanvullend hierop is de DCAT<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> de belangrijkste metadatastandaard om datasets en de (OData-)API te beschrijven en vindbaar te maken.</p>
+<div class="no-row-height column-margin column-container"><div id="fn25"><p><sup>25</sup>&nbsp;REST APIs conform de <a href="https://www.openapis.org/">OpenAPI</a> specificatie.</p></div><div id="fn26"><p><sup>26</sup>&nbsp;<a href="https://www.odata.org/">OData.org</a>.</p></div><div id="fn27"><p><sup>27</sup>&nbsp;<a href="https://data.overheid.nl/ondersteuning/open-data/dcat">Data Catalog Vocabulary (DCAT)</a></p></div></div></section>
+<section id="data-lineage-en-telemetrie" class="level3 page-columns page-full" data-number="2.5.5">
+<h3 data-number="2.5.5" class="anchored" data-anchor-id="data-lineage-en-telemetrie"><span class="header-section-number">2.5.5</span> Data lineage en telemetrie</h3>
+<p>OpenLineage en OpenTelemetry worden als standaard gebruikt voor data lineage respectievelijk monitoring van de systemen (telemetrie). Deze standaarden worden door veel open source pakketten ondersteund. Voor OpenLineage wordt Marquez of OpenMetaData geadviseerd, voor OpenTelemetry wordt ClickStack<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a> geadviseerd.</p>
+<div class="no-row-height column-margin column-container"><div id="fn28"><p><sup>28</sup>&nbsp;<a href="https://clickhouse.com/clickstack">ClickStack</a>.</p></div></div></section>
+<section id="identiteit-en-toegang" class="level3" data-number="2.5.6">
+<h3 data-number="2.5.6" class="anchored" data-anchor-id="identiteit-en-toegang"><span class="header-section-number">2.5.6</span> Identiteit en toegang</h3>
+<p>Het SRDP-platform is beveiligd met voorzieningen voor authenticatie en autorisatie. SRDP combineert hiervoor een identity provider (Zitadel) met een reverse proxy (Traefik) en een authenticatielaag (OAuth2-Proxy). Het platform verifieert elke gebruiker die een dienst benadert eerst via een gestandaardiseerd inlogprotocol (OIDC). Dit borgt dat alleen geautoriseerde gebruikers toegang krijgen en dat beheerders het toegangsbeleid centraal beheren. Dat is een randvoorwaarde voor governance en compliance. Bij Fabric gebruiken de gemeenten Microsoft Azure functionaliteit voor identiteit en toegang.</p>
+</section>
+<section id="gedeelde-infrastructuur" class="level3 page-columns page-full" data-number="2.5.7">
+<h3 data-number="2.5.7" class="anchored" data-anchor-id="gedeelde-infrastructuur"><span class="header-section-number">2.5.7</span> Gedeelde infrastructuur</h3>
+<p>Onder deze componenten ligt een gedeelde basislaag: een relationele database (in SRDP PostgreSQL) voor de metadata en werkgegevens van de platformdiensten zelf, plus de opslag-, netwerk- en volumelagen waarop alles draait. Belangrijk is dat SRDP zowel lokaal (via Docker Compose) als in de cloud (via Kubernetes/Helm) op dezelfde logische wijze draait.<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> Dat onderstreept een principe: de componenten gebruiken open standaarden en containers. Het platform is daardoor niet gebonden aan één omgeving en is verplaatsbaar.</p>
+<div class="no-row-height column-margin column-container"><div id="fn29"><p><sup>29</sup>&nbsp;Zie de hoofdstukken <a href="https://docs.srdphub.com/03-architecture/">Architecture &amp; Conventions</a> en <a href="https://docs.srdphub.com/04-usage/">Usage &amp; Verification</a> van de SRDP-documentatie voor de volledige service-topologie en het gebruik.</p></div></div><p>Een lakehouse-platform bestaat dus uit afgebakende, uitwisselbare bouwstenen: identiteit en toegang, orchestratie, transformatie/analyse, rapportage en gedeelde infrastructuur. In het volgende hoofdstuk gaan wij in hoe Microsoft Fabric elk van deze functies kan invullen. Steeds geldt de vraag welke invulling de gemeenten het meest onafhankelijk en overdraagbaar houdt.</p>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+</section>
+<section id="sec-fabric-lakehouse" class="level1 page-columns page-full" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Lakehouse in Fabric</h1>
+<p>Dit hoofdstuk vertaalt de referentiearchitectuur uit <a href="#sec-lakehouse" class="quarto-xref">Hoofdstuk&nbsp;2</a> naar een voorgestelde invulling met Microsoft Fabric. Uitgangspunt hierbij is de lakehouse architectuur op Fabric zoals door Microsoft is beschreven.<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn30"><p><sup>30</sup>&nbsp;<a href="https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric">Greenfield lakehouse on Microsoft Fabric</a>.</p></div></div><div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/media/greenfield-lakehouse-fabric/greenfield-lakehouse-fabric.svg" class="img-fluid figure-img"></p>
+<figcaption>Greenfield lakehouse implementatie met daarin 1) Data Factory als orchestrator; 2) Gebruik van notebooks voor transformaties; 3) Real-time ingestie van streaming data; 4) Real-time analytics en 5) Publicatie en gebruik van data door verschillende afnemers. Tevens getoond (zonder nummer) zijn OneLake als de centrale dataopslag en Purview voor data lineage.</figcaption>
+</figure>
+</div>
+<p>In het onderstaande wordt achtereenvolgens beschreven hoe de Data Factory, Fabric notebooks, OneLake en publicatie van data kunnen worden ingericht. Real-time data ingestie en analyse zijn niet in scope en worden derhalve niet behandeld.</p>
+<section id="orchestratie-1" class="level2 page-columns page-full" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="orchestratie-1"><span class="header-section-number">3.1</span> Orchestratie</h2>
+<p>Fabric Data Factory (FDF) is de standaard orchestrator binnen Fabric. Binnen FDF kan worden gewerkt met een <em>drag-and-drop</em> grafische user interface of met een <em>code-first</em> manier van werken via een IDE. Voor dat laatste kunnen Airflow jobs in FDF worden gebruikt.</p>
+<p>Gegeven de voorkeur voor een <em>code-first</em> aanpak, zijn experimenten gedaan met Apache Airflow jobs binnen FDF. Het idee is dat het gebruik van een open source standaard als Airflow de afhankelijkheid van Fabric verlaagt en alle orchestrator-gerelateerde code makkelijker te migreren is. De resultaten van de experimenten zijn samengevat in onderstaand kader. Omdat alleen een oude versie van Airflow beschikbaar is die geen SDA’s ondersteunt en vanwege de hoge computekosten, is Airflow voorlopig afgevallen als orchestrator.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Bevindingen Apache Airflow Jobs in Fabric Data Factory">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Opmerking</span>Bevindingen Apache Airflow Jobs in Fabric Data Factory
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Geteste versie</strong></p>
+<ul>
+<li>Airflow 2.10.5 met Python 3.12. Dit is een oudere versie van Airflow die SDA’s niet ondersteunt; dat is pas beschikbaar in versie 3.</li>
+<li>geen private en virtuele netwerken.<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a></li>
+</ul>
+<p><strong>Voordelen</strong></p>
+<ul>
+<li>Duidelijk overzicht van wat wanneer heeft gedraaid en wat wanneer is gefaald.</li>
+<li>Overzicht over meerdere pipelines op één plek.</li>
+<li>Alles wordt als code vastgelegd, met monitoring op één plek.</li>
+</ul>
+<p><strong>Nadelen</strong></p>
+<ul>
+<li>Het opzetten was lastig, met name rond service principals en security groups.</li>
+<li>De UI is lastiger dan die van de basis Data Factory.</li>
+<li>Configuratie wordt niet hergebruikt: bij het aanmaken van een tweede job moet alles opnieuw worden ingesteld. Bij 20 jobs rijst de vraag of secrets dan ook 20 keer vervangen moeten worden.</li>
+<li>Airflow draait continu en verbruikt volgens metingen uit de werksessie <strong>5 CU non-stop</strong>.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="no-row-height column-margin column-container"><div id="fn31"><p><sup>31</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/data-factory/apache-airflow-jobs-concepts">Apache Airflow jobs concepts</a>, bijgewerkt 19 juni 2026; Ateko, <a href="https://ateko.com/en/blog/from-pipelines-to-power-orchestrating-enterprise-data-with-apache-airflow-and-microsoft-fabric">From pipelines to power: orchestrating enterprise data with Apache Airflow and Microsoft Fabric</a>.</p></div><div id="fn32"><p><sup>32</sup>&nbsp;Zie <a href="https://dagster.io/vs/dagster-vs-azure-data-factory">Dagster vs.&nbsp;Azure Data Factory</a></p></div></div><p>Het gebruik van <strong>Dagster</strong> met Fabric is ook overwogen.<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a> Het werd snel duidelijk dat dit bewerkelijk is, omdat Dagster dan in Microsoft Azure draait <em>naast</em> Microsoft Fabric, wat naar verwachting veel extra integratiewerk met zich meebrengt en hier geen documentatie van beschikbaar is.</p>
+<p>Als een hybride, tussentijdse oplossing is een combinatie van Fabric notebooks met een lichtgewicht open source orchestrator zoals Apache Hamilton<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a> of Dagster core.<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a> Een notebook draait volgens een schema of als activiteit in een Data Factory-pipeline.<a href="#fn35" class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a> Deze aanpak heeft als voordeel dat het merendeel van de transformatiecode bij een toekomstige migratie makkelijk kan worden hergebruikt.</p>
+<div class="no-row-height column-margin column-container"><div id="fn33"><p><sup>33</sup>&nbsp;<a href="https://hamilton.apache.org/">Apache Hamilton</a></p></div><div id="fn34"><p><sup>34</sup>&nbsp;D.w.z. dat we alleen de kernfuncties van Dagster gebruiken voor het definiëren van de functies en assets, maar niet de webserver of andere componenten gebruiken.</p></div><div id="fn35"><p><sup>35</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/data-engineering/author-execute-notebook">Develop, execute, and manage Microsoft Fabric notebooks</a>, bijgewerkt 7 augustus 2026.</p></div></div><div class="callout callout-style-default callout-note callout-titled" title="Bevindingen hybride orchestratie in Fabric">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Opmerking</span>Bevindingen hybride orchestratie in Fabric
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Geteste versie</strong></p>
+<ul>
+<li>Dagster core 1.13.33</li>
+<li>Python 3.13</li>
+</ul>
+<p><strong>Bevindingen eerste test</strong></p>
+<ul>
+<li>In een Python notebook in Fabric kunnen Dagster assets worden aangemaakt.</li>
+<li>Afhankelijkheden tussen de assets kunnen in de code worden beschreven.</li>
+</ul>
+<p><strong>Nog uit te zoeken</strong></p>
+<ul>
+<li>Verdere uitdieping is nodig voor een goede vergelijking met Fabric Data Factory.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="transformatie-en-analyse-1" class="level2 page-columns page-full" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="transformatie-en-analyse-1"><span class="header-section-number">3.2</span> Transformatie en analyse</h2>
+<p>Datatransformaties in Fabric worden uitgevoerd in notebooks, waarbij Spark<a href="#fn36" class="footnote-ref" id="fnref36" role="doc-noteref"><sup>36</sup></a> de aanbevolen <em>compute engine</em> is. Tegelijkertijd ondersteunt Fabric ook DuckDB en polars.<a href="#fn37" class="footnote-ref" id="fnref37" role="doc-noteref"><sup>37</sup></a> Verschillende studies hebben inmiddels aangetoond dat DuckDB en polars betere prijs-prestatieverhouding leveren voor analytische workloads tot 1 TB.<a href="#fn38" class="footnote-ref" id="fnref38" role="doc-noteref"><sup>38</sup></a> Het feit dat Decathlon is overgestapt van Spark naar polars<a href="#fn39" class="footnote-ref" id="fnref39" role="doc-noteref"><sup>39</sup></a> en de overname van DuckDB Labs door AWS<a href="#fn40" class="footnote-ref" id="fnref40" role="doc-noteref"><sup>40</sup></a> leveren voldoende aanwijzingen dat deze engines het meest geschikt zijn voor de gemeenten gegeven hun datavolumes.</p>
+<div class="no-row-height column-margin column-container"><div id="fn36"><p><sup>36</sup>&nbsp;<a href="https://spark.apache.org/faq.html">Apache Spark</a>.</p></div><div id="fn37"><p><sup>37</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/data-engineering/using-python-experience-on-notebook%7D">Use Python experience in notebooks</a>.</p></div><div id="fn38"><p><sup>38</sup>&nbsp;Zie o.a. <a href="https://pola.rs/posts/polars-pyspark-benchmarks/">polars vs.&nbsp;pyspark</a> en <a href="https://dev.to/firfircelik/duckdb-20-vs-polars-vs-spark-on-one-machine-150m-rows-under-a-45-gib-cap-h38">DuckDB 2.0 vs Polars vs Spark on One Machine</a>.</p></div><div id="fn39"><p><sup>39</sup>&nbsp;<a href="https://pola.rs/posts/case-decathlon/">Polars at Decathlon: Ready to Play?</a></p></div><div id="fn40"><p><sup>40</sup>&nbsp;<a href="https://aws.amazon.com/blogs/big-data/aws-and-ducklabs-building-the-future-of-analytics-together/">AWS and DuckLabs: Building the future of analytics together</a></p></div><div id="fn41"><p><sup>41</sup>&nbsp;Endjin, <a href="https://endjin.com/blog/fabric-performance-benchmarking-spark-versus-python-notebooks">Fabric performance benchmarking: Spark versus Python notebooks</a>, 22 april 2026.</p></div></div><p>Een benchmark van Endjin vergelijkt de prestaties van DuckDB en Spark <em>binnen</em> een Fabric notebook.<a href="#fn41" class="footnote-ref" id="fnref41" role="doc-noteref"><sup>41</sup></a> Deze benchmark wijst uit dat DuckDB en polars een factor 8 goedkoper zijn dan PySpark. Onderstaande tabel geeft deze resultaten weer voor het verwerken van een dataset met circa 30 miljoen rijen, ongeveer 5 GB ruwe CSV-data. Hierbij is uitgegaan van de default configuratie voor een PySpark notebook (2x 8 cores 56 GB geheugen, kosten 8 CU per seconde) en Python notebook (2 vCores, 1 CU per seconde). Alhoewel DuckDB en polars 6% resp. 39% langzamer zijn, zijn kosten in deze de doorslaggevende factor om te kiezen voor DuckDB en polars als de standaard <em>compute engine</em> binnen Fabric notebooks.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Configuratie</th>
+<th style="text-align: center;">CUs/s</th>
+<th style="text-align: center;">Mediaan verwerkingstijd (s)</th>
+<th style="text-align: center;">Geïndexeerd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PySpark</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">125,69</td>
+<td style="text-align: center;">100</td>
+</tr>
+<tr class="even">
+<td>DuckDB</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">133,59</td>
+<td style="text-align: center;">106</td>
+</tr>
+<tr class="odd">
+<td>polars</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">174,88</td>
+<td style="text-align: center;">139</td>
+</tr>
+<tr class="even">
+<td>pandas</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">275,52</td>
+<td style="text-align: center;">219</td>
+</tr>
+</tbody>
+</table>
+<p>DuckDB en polars werken direct <em>out-of-the-box</em> in een Fabric Python-notebook. Prestaties hangen af van de omvang van de data: bij grotere en complexere queries is DuckDB sneller. Bij kleinere datasets zijn polars en pandas efficiënter, omdat het inladen van data in DuckDB dan relatief veel tijd kost. Het verschil in tijd is echter niet zodanig groot dat het doorslaggevend is in de keuze van de <em>engine</em>. Dat hangt er veel meer vanaf of data engineers c.q. gebruikers liever met SQL of dataframes werken.</p>
+</section>
+<section id="transformatie-en-analyse-geodata" class="level2 page-columns page-full" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="transformatie-en-analyse-geodata"><span class="header-section-number">3.3</span> Transformatie en analyse: geodata</h2>
+<p>Binnen gemeenten wordt veel met geografische data gewerkt, waarvoor met name FME<a href="#fn42" class="footnote-ref" id="fnref42" role="doc-noteref"><sup>42</sup></a> wordt gebruikt. Binnen de voorgestelde open source stack is het mogelijk om met <strong>DuckDB Spatial Extension</strong><a href="#fn43" class="footnote-ref" id="fnref43" role="doc-noteref"><sup>43</sup></a> binnen een Python notebook geografische analyses te doen. Deze extensie voegt een <code>GEOMETRY</code>-datatype en een set ruimtelijke functies (<code>ST_*</code>) toe. Via GDAL-integratie leest en schrijft ze tientallen geo-formaten. Voor het uitgangspunt van open standaarden is relevant dat DuckDB hiermee ook <strong>GeoParquet</strong><a href="#fn44" class="footnote-ref" id="fnref44" role="doc-noteref"><sup>44</sup></a> ondersteunt, de open standaard voor het opslaan van geodata in het Parquet-bestandsformaat.</p>
+<div class="no-row-height column-margin column-container"><div id="fn42"><p><sup>42</sup>&nbsp;<a href="https://fme.safe.com/fme-in-action/data-types/gis-location-intelligence/">FME by Safe Software</a>.</p></div><div id="fn43"><p><sup>43</sup>&nbsp;<a href="https://duckdb.org/docs/stable/core_extensions/spatial/overview.html">DuckDB Spatial Extension</a>; zie ook de introductie in de <a href="https://duckdb.org/2023/04/28/spatial.html">blogpost</a>.</p></div><div id="fn44"><p><sup>44</sup>&nbsp;<a href="https://geoparquet.org/">GeoParquet</a>.</p></div></div><p>Een korte vergelijking (zie onderstaande tabel) tussen DuckDB spatial en GeoPandas laat zien dat er geen overduidelijke winnaar is tussen deze twee. We kunnen voorlopig concluderen dat binnen Python notebooks gewerkt kan worden met geodata. Een volledige vervanging van FME vereist nader onderzoek.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 21%">
+<col style="width: 18%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>DuckDB spatial</th>
+<th>GeoPandas</th>
+<th>Sneller</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Spatial join, 900k objecten</td>
+<td>5 s</td>
+<td>7 s</td>
+<td>DuckDB</td>
+</tr>
+<tr class="even">
+<td>Objecten binnen gemeentegrens Rotterdam</td>
+<td>74</td>
+<td>12</td>
+<td>GeoPandas (ca. 6x)</td>
+</tr>
+<tr class="odd">
+<td>Geheugengebruik</td>
+<td>Lager</td>
+<td>Hoger</td>
+<td>DuckDB</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="opslag-tabelformaat-en-catalogus-1" class="level2 page-columns page-full" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="opslag-tabelformaat-en-catalogus-1"><span class="header-section-number">3.4</span> Opslag, tabelformaat en catalogus</h2>
+<p>De opslaglaag van Fabric draait om <strong>OneLake</strong>, een organisatiebreed datalake op basis van Azure Data Lake Storage (ADLS). Fabric gebruikt <strong>Apache Parquet</strong> voor de gegevensbestanden en <strong>Delta Lake</strong> als tabelformaat. OneLake biedt daarnaast toegang tot externe opslag via <em>shortcuts</em>.<a href="#fn45" class="footnote-ref" id="fnref45" role="doc-noteref"><sup>45</sup></a> Binnen Fabric is het niet mogelijk zelf de basis-configuratie van Delta Lake te veranderen. Daarbij moet rekening gehouden worden met het feit dat, afhankelijk van de gekozen werkwijze binnen Fabric, niet alle Delta Lake functies beschikbaar zijn.<a href="#fn46" class="footnote-ref" id="fnref46" role="doc-noteref"><sup>46</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn45"><p><sup>45</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview">What is OneLake?</a>, bijgewerkt 23 augustus 2026.</p></div><div id="fn46"><p><sup>46</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability">Delta Lake table format interoperability</a>, bijgewerkt 7 oktober 2026.</p></div><div id="fn47"><p><sup>47</sup>&nbsp;DuckDB, <a href="https://duckdb.org/docs/current/core_extensions/delta">Delta Extension</a>, geraadpleegd oktober 2026; Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/fundamentals/delta-lake-interoperability">Delta Lake table format interoperability</a>, bijgewerkt 7 oktober 2026.</p></div></div><p>Voor DuckDB kan de <code>delta</code>-extensie worden gebruikt voor het lezen en schrijven naar OneLake. De extensie is gebouwd op de Delta Kernel. Ze leest Delta-tabellen met <code>delta_scan()</code>, ondersteunt <em>deletion vectors</em> en <em>time travel</em> en kan rijen toevoegen met <code>INSERT INTO</code>. DuckDB laadt de extensie bij eerste gebruik automatisch. Microsoft noemt <code>delta_scan</code> in Python notebooks als alleen-lezen workaround voor tabellen met <em>deletion vectors</em>.<a href="#fn47" class="footnote-ref" id="fnref47" role="doc-noteref"><sup>47</sup></a> De DuckDB-documentatie meldt een regressie bij Azure OneLake door een wijziging in <code>delta-kernel-rs</code>.</p>
+<p>Polars kan in een Python notebook ook lezen en schrijven met Delta Lake. <code>read_delta</code> laadt een tabel direct, <code>scan_delta</code> leest <em>lazy</em> en beide ondersteunen <em>time travel</em> via de parameter <code>version</code>. Polars gebruikt hiervoor delta-rs en leest alleen de bestanden die de transactielog aanwijst.<a href="#fn48" class="footnote-ref" id="fnref48" role="doc-noteref"><sup>48</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn48"><p><sup>48</sup>&nbsp;Delta Lake, <a href="https://delta.io/blog/2022-12-22-reading-delta-lake-tables-polars-dataframe/">Reading Delta Lake Tables into Polars DataFrames</a>, 22 december 2022. De blog is ouder dan de huidige polars-versies; Microsoft Learn bevestigt dat Python notebooks in Fabric <code>read_delta</code> en <code>write_delta</code> met delta-rs als backend uitvoeren en daardoor dezelfde beperkingen kennen.</p></div><div id="fn49"><p><sup>49</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-iceberg-tables">Use Iceberg tables with OneLake</a>.</p></div><div id="fn50"><p><sup>50</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-api-parity">OneLake API parity with Azure Storage</a>.</p></div></div><p>Tevens is overwogen om Apache Iceberg te gebruiken in plaats van Delta Lake. Echter, Microsoft geeft aan dat dit beperkingen heeft voor private links, transactieaantallen en ondersteunde tabelkenmerken.<a href="#fn49" class="footnote-ref" id="fnref49" role="doc-noteref"><sup>49</sup></a> Zolang binnen Fabric OneLake wordt gewerkt, zien wij geen meerwaarde om voor Apache Iceberg te kiezen. Het is goed om rekening te houden dat de OneLake-API op een aantal punten verschilt van Azure Storage (ADLS).<a href="#fn50" class="footnote-ref" id="fnref50" role="doc-noteref"><sup>50</sup></a> Omdat OneLake een geïntegreerde, managed service is, worden bijvoorbeeld onder meer rechten en Fabric-items beheerd via Fabric-specifieke voorzieningen. Daarmee is OneLake niet een volledig open tabelformaat en kunnen mogelijk incompatibiliteitsissues ontstaan wanneer een library zoals polars of DuckDB een volwaardige, S3-compliant blob storage API verwacht.</p>
+<p>Alles overwegende is het advies om OneLake met Delta Lake als tabelformaat te gebruiken vanwege de goede integratie met Fabric. De impact van een migratie naar een ander tabelformaat (Apache Iceberg, DuckLake) is naar verwachting laag (zie <a href="#sec-discussie-aanbeveling" class="quarto-xref">Hoofdstuk&nbsp;4</a> voor meer details).</p>
+</section>
+<section id="publicatie-en-gebruik-1" class="level2 page-columns page-full" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="publicatie-en-gebruik-1"><span class="header-section-number">3.5</span> Publicatie en gebruik</h2>
+<p>Voor het ontsluiten van data naar afnemers, zowel intern als extern, biedt Microsoft Fabric verschillende opties. Hierbij is Power BI de meest gebruikte c.q. aanbevolen applicatie. Direct Lake wordt aanbevolen om Power BI te integreren met Delta Lake.<a href="#fn51" class="footnote-ref" id="fnref51" role="doc-noteref"><sup>51</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn51"><p><sup>51</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview">Direct Lake overview</a>.</p></div><div id="fn52"><p><sup>52</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/fundamentals/building-reports">Build Power BI Reports with Direct Lake Tables</a>.</p></div><div id="fn53"><p><sup>53</sup>&nbsp;<a href="https://ossie.apache.org/">Apache Ossie</a>.</p></div></div><p>Daarnaast wordt Power BI veel gebruikt door gemeenten voor de zogenaamde semantische laag: KPIs, metrics en rapportages worden in deze laag gedefinieerd en berekend.<a href="#fn52" class="footnote-ref" id="fnref52" role="doc-noteref"><sup>52</sup></a> Alhoewel Power BI een Microsoft-specifiek product is, is er binnen de industrie een beweging ingezet om te komen tot een open standaard voor de semantische laag, namelijk Apache Ossie.<a href="#fn53" class="footnote-ref" id="fnref53" role="doc-noteref"><sup>53</sup></a> Meer dan vijftig leveranciers hebben zich inmiddels aangesloten bij dit initiatief, dat het makkelijk moet maken om conversies tussen verschillende softwarepakketten te maken. Denk bijvoorbeeld aan de conversie van een semantische laag die in Power BI is gebouwd naar dbt, of andersom.</p>
+<p>Arrow Database Connectivity (ADBC)<a href="#fn54" class="footnote-ref" id="fnref54" role="doc-noteref"><sup>54</sup></a> kan worden gebruikt om de snelheid van Power BI te vergroten. ADBC is een kolom-gebaseerd protocol om de resultaten vanuit een database of lakehouse te versturen naar een applicatie. Door ADBC te gebruiken, kan de hele data processing pijplijn van begin tot eind kolom-gebaseerd worden ingericht, wat de snelheid soms met een factor 40 kan verhogen.</p>
+<div class="no-row-height column-margin column-container"><div id="fn54"><p><sup>54</sup>&nbsp;<a href="https://arrow.apache.org/adbc/current/index.html">Arrow Database Connectivity</a></p></div></div><p>Ook biedt Power BI een goede integratie om te koppelen met een OData API. Het implementeren van een OData interface op Delta Lake vereist echter het nodige ontwikkelwerk. Voor de korte termijn (fase 1) wordt daarom geadviseerd om met de directe Power BI-integratie (Direct Lake) binnen Fabric te werken. In <a href="#sec-discussie-aanbeveling" class="quarto-xref">Hoofdstuk&nbsp;4</a> wordt dieper ingegaan op een toekomstige migratie naar OData en DCAT.</p>
+</section>
+<section id="data-lineage-en-observability" class="level2 page-columns page-full" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="data-lineage-en-observability"><span class="header-section-number">3.6</span> Data lineage en observability</h2>
+<p>Microsoft Fabric OneLake biedt standaard data lineage functionaliteit.<a href="#fn55" class="footnote-ref" id="fnref55" role="doc-noteref"><sup>55</sup></a> Hiermee is lineage op dataset te zien; het geeft geen inzicht in lineage op kolomniveau. Microsoft Purview<a href="#fn56" class="footnote-ref" id="fnref56" role="doc-noteref"><sup>56</sup></a> wordt geadviseerd voor extra beveiliging en audits. Zolang met Fabric Data Factory wordt gewerkt als orchestrator, kunnen de gemeenten gebruik maken van de standaard lineage functies in OneLake. Uitgebreidere lineage functies kunnen worden overwogen in fase 2, wanneer de overstap naar een andere orchestrator wordt gemaakt. Verder onderzoek is nodig om te bepalen of inzage in data lineage binnen Fabric verbeterd kan worden door het gebruik van assets met Dagster Core in Python-notebooks.</p>
+<div class="no-row-height column-margin column-container"><div id="fn55"><p><sup>55</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/governance/lineage">Lineage in Fabric</a>.</p></div><div id="fn56"><p><sup>56</sup>&nbsp;Microsoft Learn, <a href="https://learn.microsoft.com/en-us/fabric/governance/microsoft-purview-fabric">Use Microsoft Purview to protect Microsoft Fabric</a>.</p></div></div><div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="sec-discussie-aanbeveling" class="level1 page-columns page-full" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Discussie en aanbevelingen</h1>
+<section id="groeipad-naar-een-soeverein-dataplatform" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="groeipad-naar-een-soeverein-dataplatform"><span class="header-section-number">4.1</span> Groeipad naar een soeverein dataplatform</h2>
+<p>Het onderzoek en de experimenten hebben uitgewezen dat de gemeenten voldoende opties hebben om geleidelijk te bewegen naar een volledig soeverein dataplatform. Gegeven de mogelijkheden, schetsen wij een migratiepad in drie fasen. Dit pad is gericht op handelingsperspectieven en nadrukkelijk geen vastgesteld pad met vaste termijn en vaste beslismomenten. De migratie van fase 1 naar fase 2 zal met name voor het data team een grote impact hebben. Van fase 2 naar fase 3 is vooral een infrastructurele migratie. In het vorige hoofdstuk is beschreven hoe Microsoft Fabric zoveel als mogelijk leveranciersonafhankelijk ingericht kan worden. In dit hoofdstuk bespreken we de belangrijkste punten per migratiestap.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Fase 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Fase 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Fase 3</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<section id="fabric-met-zo-min-mogelijk-microsoft-specifieke-code" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="fabric-met-zo-min-mogelijk-microsoft-specifieke-code">Fabric met zo min mogelijk Microsoft-specifieke code</h4>
+<p>Gebruik OneLake met het Delta Lake tabelformaat in combinatie met open engines zoals DuckDB en polars. Gebruik Fabric Data Factory in combinatie met notebooks en een lichtgewicht orchestrator in de code van de notebooks. Gebruik Power BI voor de semantische laag en rapportages. Documenteer welke Fabric-specifieke API’s en configuraties gebruikt worden, zodat bij een toekomstige migratie snel duidelijk is hoe groot de migratielast is.</p>
+</section>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<section id="volledig-open-source-dataplatform-op-azure-infrastructuur" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="volledig-open-source-dataplatform-op-azure-infrastructuur">Volledig open source dataplatform op Azure infrastructuur</h4>
+<p>Gebruik een open source stack zoals SRDP dat wordt gehost op Azure-infrastructuur, met name Azure Kubernetes Service (AKS) en Azure Data Lake Storage Gen2 (ADLS Gen2). Kies een orchestrator die het paradigma van software-defined assets ondersteunt, zoals Dagster of Prefect. Gebruik DuckLake als lakehouse. Bereid de migratie voor middels een technische beproeving, waarin de migratie van dataformaten, transformatielogica en apps wordt getest. De proef moet aantonen wat zonder aanpassing overgezet kan worden. Verplaats data uit OneLake en richt planning, rechten, metadata en beheer opnieuw in waar nodig.</p>
+</section>
+</div>
+<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
+<section id="overstap-naar-soevereine-clouddienst" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="overstap-naar-soevereine-clouddienst">Overstap naar soevereine clouddienst</h4>
+<p>Selecteer een Nederlandse of Europese provider conform de richtlijnen van de soevereine-clouddienstarchitectuur van de Nederlandse overheid. Test de migratie van AKS naar het nieuwe containerplatform. Inventariseer opslag-API’s, identiteit, netwerk, sleutelbeheer, monitoring en overige providergebonden voorzieningen. Ontwerp de Zero Trust Architecture voor beveiliging en toegangsbeheer.</p>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="migratie-naar-open-source-dataplatform" class="level2 page-columns page-full" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="migratie-naar-open-source-dataplatform"><span class="header-section-number">4.2</span> Migratie naar open source dataplatform</h2>
+<p>In fase 2 migreren de gemeenten van Fabric-specifieke SaaS-diensten naar een open source dataplatform. Het platform draait binnen de bestaande Azure-omgeving op containers (AKS) en objectopslag (ADLS Gen2). Hierdoor ontkoppelen de gemeenten de logica van Fabric, zonder de cloudinfrastructuur direct te veranderen.</p>
+<section id="orchestrator" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="orchestrator"><span class="header-section-number">4.2.1</span> Orchestrator</h3>
+<p>In deze fase wordt een overstap gemaakt naar een orchestrator die het werken met software-defined assets (SDAs) ondersteunt. Conform de SRDP architectuur wordt hiervoor Dagster aanbevolen. Dagster scheidt gebruikerscode strikt van de achtergrondprocessen. Het SDA-paradigma leidt afhankelijkheden automatisch af uit functiedefinities in Python. Dit elimineert handmatig DAG-onderhoud en maakt gerichte herberekeningen (<em>backfilling</em>) mogelijk. Omdat de transformaties in fase 1 al in pure Python-functies zijn geschreven, blijft pipeline-code direct herbruikbaar. Dagster ondersteunt bovendien standaard OpenLineage en kan in combinatie met Marquez worden gebruikt om op kolomniveau inzage te krijgen in data lineage.</p>
+</section>
+<section id="lakehouse" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="lakehouse"><span class="header-section-number">4.2.2</span> Lakehouse</h3>
+<p>In een volledig open source dataplatform zijn gemeenten niet meer gebonden aan de keuze voor Delta Lake als tabelformaat. Apache Iceberg, Apache Hudi, Lance en DuckLake zijn volwassen alternatieven hiervoor. Conform de SRDP architectuur wordt DuckLake aanbevolen. DuckLake slaat data op in standaard Parquet-bestanden op objectopslag. Een relationele database (zoals PostgreSQL) beheert de metadata en transacties. Dit maakt complexe catalogusdiensten overbodig. DuckDB en polars bevragen DuckLake lokaal met hoge snelheid en minimale overhead. De onderliggende Parquet-bestanden blijven ongewijzigd. Migratie vereist slechts registratie in de nieuwe catalogus, zonder bestandsconversie.</p>
+</section>
+<section id="odata-en-dcat" class="level3 page-columns page-full" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="odata-en-dcat"><span class="header-section-number">4.2.3</span> OData en DCAT</h3>
+<p>Met de invoering van Dagster en DuckLake, kunnen de gemeenten ook een stap zetten om de data op een meer generieke en schaalbare manier te ontsluiten. Daarbij kan worden overwogen om de connectiviteit van Power BI te migreren naar open standaarden: OData v4 voor dataconsumptie, DCAT voor metadata, FastAPI<a href="#fn57" class="footnote-ref" id="fnref57" role="doc-noteref"><sup>57</sup></a> en Pydantic<a href="#fn58" class="footnote-ref" id="fnref58" role="doc-noteref"><sup>58</sup></a>. OData v4 is een officiële ISO/IEC-standaard.<a href="#fn59" class="footnote-ref" id="fnref59" role="doc-noteref"><sup>59</sup></a> Het protocol regelt uniform hoe afnemers data filteren, pagineren en bevragen over HTTP. Power BI verbindt direct met OData via de native connector zonder gateway bij gebruik van organisatieaccounts. FastAPI en Pydantic borgen typeveilige validatie en genereren automatisch OpenAPI-documentatie. Het <code>$metadata</code>-document van OData sluit direct aan op de DCAT-standaard. Dit vergemakkelijkt geautomatiseerde opname in data.overheid.nl en het Federatief Datastelsel.</p>
+<div class="no-row-height column-margin column-container"><div id="fn57"><p><sup>57</sup>&nbsp;<a href="https://fastapi.tiangolo.com/">FastAPI</a> is een open source Python-framework voor het bouwen van APIs op basis van type hints en OpenAPI.</p></div><div id="fn58"><p><sup>58</sup>&nbsp;<a href="https://docs.pydantic.dev/latest/">Pydantic</a> is een open source Python-bibliotheek voor datavalidatie. FastAPI gebruikt pydantic voor validatie van requests en responses.</p></div><div id="fn59"><p><sup>59</sup>&nbsp;ISO/IEC 20802-1:2016 en ISO/IEC 20802-2:2016, Information technology — Open Data Protocol (OData) v4.0.</p></div></div><p>Ten tijde van het schrijven van dit rapport zijn er wisselende berichten over de interoperabiliteit van OData met Power BI. <code>$select</code> en <code>$filter</code> zouden niet geoptimaliseerd zijn voor column store. Ook kan de pagination vertragend werken bij grote sets. Daarnaast staat een REST API aanpak haaks op het gebruik van Arrow Database Connectivity (ADBC): APIs zijn rij-gebaseerd, terwijl het kolom-gebaseerde ADBC gewenst is omwille van snelheid bij grote datasets. Het gebruik van OData zal nader onderzocht moeten worden.</p>
+</section>
+<section id="migratiematrix-per-platformonderdeel" class="level3 page-columns page-full" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="migratiematrix-per-platformonderdeel"><span class="header-section-number">4.2.4</span> Migratiematrix per platformonderdeel</h3>
+<p>Onderstaande matrix vormt het afwegingskader voor de overstap naar het open source dataplatform. Het toetst per platformonderdeel de overdraagbaarheid aan harde acceptatiecriteria. Vul deze matrix voor elke kandidaatdoelomgeving in met een verantwoordelijke, bewijsstukken en berekende kosten.</p>
+<div class="column-page-right">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 23%">
+<col style="width: 29%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Onderdeel</th>
+<th>Beoogd hergebruik</th>
+<th>Aandachtspunten</th>
+<th>Acceptatiecriteria</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data en tabellen</td>
+<td>Gegevens, schema’s en open formaten</td>
+<td>Bestanden, transactielogs, paden en shortcuts verplaatsen; formaatconversie afzonderlijk afwegen</td>
+<td>Lezen, schrijven en benodigde historie zonder OneLake; gecontroleerde rijenaantallen en inhoud</td>
+</tr>
+<tr class="even">
+<td>Transformaties</td>
+<td>Python-/SQL-logica en tests</td>
+<td>Fabric-API’s, opslagtoegang en bibliotheekversies</td>
+<td>Gelijkwaardige resultaten op dezelfde invoer, met verklaarde verschillen</td>
+</tr>
+<tr class="odd">
+<td>Planning en herstel</td>
+<td>Afhankelijkheden en uitvoerafspraken</td>
+<td>Schedules, triggers, herstart en foutafhandeling opnieuw inrichten</td>
+<td>Succesvolle planning en herstel na een bewust veroorzaakte fout</td>
+</tr>
+<tr class="even">
+<td>Identiteit, rechten en geheimenbeheer</td>
+<td>Rollen en toegangsbeleid</td>
+<td>Accounts, groepen, machtigingen, sleutels en secrets opnieuw inrichten</td>
+<td>Toegestaan én geweigerd gebruik testen; geheimen vervangen zonder codewijziging</td>
+</tr>
+<tr class="odd">
+<td>Catalogus en lineage</td>
+<td>Definities, eigenaarschap en benodigde historie</td>
+<td>Metadata exporteren; datasetidentificaties en koppelingen herstellen</td>
+<td>Geselecteerde datasets en kolomafhankelijkheden terugvinden vóór en na migratie</td>
+</tr>
+<tr class="even">
+<td>BI-modellen en rapportages</td>
+<td>Metriekdefinities en resultaatcontroles</td>
+<td>Verbindingen, modelonderdelen, rapportages en toegangsregels</td>
+<td>Gelijke uitkomsten en toegangsbeperkingen bij dezelfde invoer en rollen</td>
+</tr>
+<tr class="odd">
+<td>API’s en afnemers</td>
+<td>Gepubliceerde contracten en datamodellen</td>
+<td>Hosting, authenticatie en backendverbindingen</td>
+<td>Bestaande afnemers doorlopen dezelfde contracttests, inclusief filters en paginering</td>
+</tr>
+<tr class="even">
+<td>Monitoring en infrastructuur</td>
+<td>Configuratie, signaleringsregels en beheerafspraken</td>
+<td>Netwerk, volumes, certificaten, logging en back-ups</td>
+<td>Herhaalbare installatie, werkende signalering en geslaagde hersteltest</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="migratie-naar-soevereine-clouddienst" class="level2 page-columns page-full" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="migratie-naar-soevereine-clouddienst"><span class="header-section-number">4.3</span> Migratie naar soevereine clouddienst</h2>
+<p>In fase 3 wordt het gecontaineriseerde dataplatform van Microsoft Azure verhuisd naar een soevereine Nederlandse of Europese provider. Deze overstap sluit aan bij de rijksbrede kaders voor de generieke digitale infrastructuur.<a href="#fn60" class="footnote-ref" id="fnref60" role="doc-noteref"><sup>60</sup></a> Het doel is volledige juridische en operationele controle over data en infrastructuur.</p>
+<div class="no-row-height column-margin column-container"><div id="fn60"><p><sup>60</sup>&nbsp;Programmeringsraad Generieke Digitale Infrastructuur, <a href="https://pgdi.nl/groups/view/7d10e3c4-540d-4b20-ac04-d4011a6a90dc/architectuurraad-en-architectuurwerkgroepen/files/e512fb49-e271-4980-8edb-9c740e970c00">Overheidsbrede Soevereine clouddienst, Het Ontwerp, versie 0.9</a>.</p></div></div><p>Het ontwerp van de rijksoverheid onderscheidt drie verschillende leveranciersrollen:</p>
+<ul>
+<li><strong>Cloud Service Provider (CSP):</strong> levert de fysieke datacenters, netwerken en gevirtualiseerde infrastructuur (<em>IaaS</em>). De CSP valt exclusief onder Europese wetgeving. Daardoor ontbreekt blootstelling aan buitenlandse wetgeving zoals de US CLOUD Act.</li>
+<li><strong>Managed Service Provider (MSP):</strong> beheert het containerplatform (Kubernetes), het netwerk en de operationele monitoring. De MSP borgt continuïteit, back-ups en beveiligingsupdates conform overheidsnormen.</li>
+<li><strong>Data-as-a-Service (DaaS):</strong> stelt data en dataproducten via open standaarden beschikbaar aan afnemers. Deze laag ontkoppelt het datagebruik van het onderliggende platformbeheer.</li>
+</ul>
+<p>De beveiliging van het soevereine platform rust op een <strong>Zero Trust Architecture (ZTA)</strong> conform NCSC-richtlijnen.<a href="#fn61" class="footnote-ref" id="fnref61" role="doc-noteref"><sup>61</sup></a> Het uitgangspunt luidt: vertrouw geen enkel netwerkverkeer standaard. Elk verzoek tussen componenten vereist expliciete verificatie.</p>
+<div class="no-row-height column-margin column-container"><div id="fn61"><p><sup>61</sup>&nbsp;Nationaal Cyber Security Centrum (NCSC), <a href="https://www.ncsc.nl">Architectuurprincipes voor Zero Trust</a>.</p></div></div><p>Zo bereiden de gemeenten de overstap naar soevereine IaaS-hosting gefaseerd voor om afhankelijkheid van buitenlandse cloudwetgeving te elimineren. Een Europese provider borgt digitale soevereiniteit en naleving van de AVG. Omdat fase 2 open containers en S3-compatibele opslag gebruikt, blijft transformatiecode ongewijzigd.</p>
+<p>Aangezien Europese providers minder kant-en-klare platformdiensten bieden dan Amerikaanse hyperscalers, vraagt dit in de praktijk meer regie en operationele expertise van de MSP. Daarnaast moet rekening worden gehouden met migratiekosten van datatransport (<em>egress</em>), herinrichting van infrastructuurscripts en integratietests. Applicatiecode vereist geen aanpassing.</p>
+</section>
+<section id="overige-aanbevelingen" class="level2 page-columns page-full" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="overige-aanbevelingen"><span class="header-section-number">4.4</span> Overige aanbevelingen</h2>
+<section id="sql-vs.-dataframes" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="sql-vs.-dataframes"><span class="header-section-number">4.4.1</span> SQL vs.&nbsp;dataframes</h3>
+<p>Binnen datateams leeft vaak een (levendige) discussie over het gebruik van SQL vs.&nbsp;dataframes voor het schrijven van de transformatiecode. De ervaring leert dat deze twee manieren van werken prima naast elkaar kunnen bestaan. Moderne Python-datalibraries kunnen inmiddels ook automatisch SQL-code omzetten naar dataframes en vice versa.</p>
+<p>De suggestie is om dataframes te gebruiken voor het schrijven van transformaties aan het begin van de pipeline, typisch voor ingest en verwerkingen tot aan silver. Dataframes zijn expressiever en door polars te gebruiken met pydantic v2 als validatie-library kunnen data engineers effectief stabiele pipelines bouwen en fouten uit de data halen.</p>
+<p>SQL kan met name gebruikt worden aan het eind van de pipeline, dus bijvoorbeeld voor het berekenen van metrics en maken van datamarts. Dit zijn werkzaamheden die vaak worden uitgevoerd door data-analisten die zijn gewend om met SQL te werken. Het definiëren van datamarts in SQL wordt vaak intuïtiever en makkelijker gevonden. Gebruik SQL voor de semantische laag, in Power BI of dbt.</p>
+</section>
+<section id="experimenteren-met-ai-assisted-coding" class="level3 page-columns page-full" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="experimenteren-met-ai-assisted-coding"><span class="header-section-number">4.4.2</span> Experimenteren met AI-assisted coding</h3>
+<p>Het gebruik van AI-agents voor het ontwikkelen van software heeft in 2026 een vlucht genomen. Er is inmiddels voldoende bewijs en ervaring dat AI-assisted coding effectief ingezet kan worden voor data engineering. Denk daarbij aan het schrijven van Python-, SQL- en orchestratiecode. Voor de bovengenoemde stack en open source componenten bestaan AI-agents die data engineers en BI-ontwikkelaars ondersteunen bij het ontwikkelen van datapipelines. Daarbij kunnen aanvullende security maatregelen worden genomen zodat de agents uitsluitend met code werken (en niet met de feitelijke data noch persoonsgegevens). Dit opent mogelijkheden om AI-assisted coding veilig in te zetten.</p>
+<p>De suggestie is om een pilot te starten, bijvoorbeeld in combinatie met een masterclass, om de ontwikkelsnelheid en codekwaliteit te verhogen.<a href="#fn62" class="footnote-ref" id="fnref62" role="doc-noteref"><sup>62</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn62"><p><sup>62</sup>&nbsp;De presentatie van de <a href="https://www.tue.nl/en/education/professional-education/current-programs/eaisi-academy/programs-for-professionals/masterclasses-data-ai/ai-assisted-coding">masterclass AI-assisted coding</a> is als aparte bijlage toegevoegd aan dit rapport.</p></div></div></section>
+</section>
+</section>
+
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Gekopieerd!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Gekopieerd!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

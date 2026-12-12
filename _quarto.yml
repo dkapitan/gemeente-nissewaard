@@ -6,9 +6,6 @@ format:
     number-sections: true
     grid:
       margin-width: 350px
-  docx:
-    toc: true
-    number-sections: true
   typst:
     theme: [default, custom.scss]
     keep-typ: true
