@@ -474,11 +474,13 @@ Daan Blinde</p>
 <section id="sec-fabric-lakehouse" class="level1 page-columns page-full" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Lakehouse in Fabric</h1>
 <p>Dit hoofdstuk vertaalt de referentiearchitectuur uit <a href="#sec-lakehouse" class="quarto-xref">Hoofdstuk&nbsp;2</a> naar een voorgestelde invulling met Microsoft Fabric. Uitgangspunt hierbij is de lakehouse architectuur op Fabric zoals door Microsoft is beschreven.<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn30"><p><sup>30</sup>&nbsp;<a href="https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric">Greenfield lakehouse on Microsoft Fabric</a>.</p></div></div><div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/media/greenfield-lakehouse-fabric/greenfield-lakehouse-fabric.svg" class="img-fluid figure-img"></p>
+<div class="no-row-height column-margin column-container"><div id="fn30"><p><sup>30</sup>&nbsp;<a href="https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric">Greenfield lakehouse on Microsoft Fabric</a>.</p></div></div><div class="page-columns page-full">
+<div class="quarto-figure quarto-figure-center page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><img src="https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/media/greenfield-lakehouse-fabric/greenfield-lakehouse-fabric.svg" class="img-fluid figure-img column-page-right"></p>
 <figcaption>Greenfield lakehouse implementatie met daarin 1) Data Factory als orchestrator; 2) Gebruik van notebooks voor transformaties; 3) Real-time ingestie van streaming data; 4) Real-time analytics en 5) Publicatie en gebruik van data door verschillende afnemers. Tevens getoond (zonder nummer) zijn OneLake als de centrale dataopslag en Purview voor data lineage.</figcaption>
 </figure>
+</div>
 </div>
 <p>In het onderstaande wordt achtereenvolgens beschreven hoe de Data Factory, Fabric notebooks, OneLake en publicatie van data kunnen worden ingericht. Real-time data ingestie en analyse zijn niet in scope en worden derhalve niet behandeld.</p>
 <section id="orchestratie-1" class="level2 page-columns page-full" data-number="3.1">
@@ -656,9 +658,12 @@ Daan Blinde</p>
 </section>
 <section id="sec-discussie-aanbeveling" class="level1 page-columns page-full" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Discussie en aanbevelingen</h1>
-<section id="groeipad-naar-een-soeverein-dataplatform" class="level2" data-number="4.1">
+<section id="groeipad-naar-een-soeverein-dataplatform" class="level2 page-columns page-full" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="groeipad-naar-een-soeverein-dataplatform"><span class="header-section-number">4.1</span> Groeipad naar een soeverein dataplatform</h2>
 <p>Het onderzoek en de experimenten hebben uitgewezen dat de gemeenten voldoende opties hebben om geleidelijk te bewegen naar een volledig soeverein dataplatform. Gegeven de mogelijkheden, schetsen wij een migratiepad in drie fasen. Dit pad is gericht op handelingsperspectieven en nadrukkelijk geen vastgesteld pad met vaste termijn en vaste beslismomenten. De migratie van fase 1 naar fase 2 zal met name voor het data team een grote impact hebben. Van fase 2 naar fase 3 is vooral een infrastructurele migratie. In het vorige hoofdstuk is beschreven hoe Microsoft Fabric zoveel als mogelijk leveranciersonafhankelijk ingericht kan worden. In dit hoofdstuk bespreken we de belangrijkste punten per migratiestap.</p>
+<div class="column-page-right">
+<p><img src="images/migratie-matrix.png" class="img-fluid"></p>
+</div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Fase 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Fase 2</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">Fase 3</a></li></ul>
 <div class="tab-content">
@@ -797,7 +802,7 @@ Daan Blinde</p>
 <h3 data-number="4.4.2" class="anchored" data-anchor-id="experimenteren-met-ai-assisted-coding"><span class="header-section-number">4.4.2</span> Experimenteren met AI-assisted coding</h3>
 <p>Het gebruik van AI-agents voor het ontwikkelen van software heeft in 2026 een vlucht genomen. Er is inmiddels voldoende bewijs en ervaring dat AI-assisted coding effectief ingezet kan worden voor data engineering. Denk daarbij aan het schrijven van Python-, SQL- en orchestratiecode. Voor de bovengenoemde stack en open source componenten bestaan AI-agents die data engineers en BI-ontwikkelaars ondersteunen bij het ontwikkelen van datapipelines. Daarbij kunnen aanvullende security maatregelen worden genomen zodat de agents uitsluitend met code werken (en niet met de feitelijke data noch persoonsgegevens). Dit opent mogelijkheden om AI-assisted coding veilig in te zetten.</p>
 <p>De suggestie is om een pilot te starten, bijvoorbeeld in combinatie met een masterclass, om de ontwikkelsnelheid en codekwaliteit te verhogen.<a href="#fn62" class="footnote-ref" id="fnref62" role="doc-noteref"><sup>62</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn62"><p><sup>62</sup>&nbsp;De presentatie van de <a href="https://www.tue.nl/en/education/professional-education/current-programs/eaisi-academy/programs-for-professionals/masterclasses-data-ai/ai-assisted-coding">masterclass AI-assisted coding</a> is als aparte bijlage toegevoegd aan dit rapport.</p></div></div></section>
+<div class="no-row-height column-margin column-container"><div id="fn62"><p><sup>62</sup>&nbsp;Zie bijvoorbeeld <a href="https://www.tue.nl/en/education/professional-education/current-programs/eaisi-academy/programs-for-professionals/masterclasses-data-ai/ai-assisted-coding">masterclass AI-assisted coding</a> op de TU/e.</p></div></div></section>
 </section>
 </section>
 

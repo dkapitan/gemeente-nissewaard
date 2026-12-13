@@ -8,7 +8,7 @@ author:
 date: 2026-12-12
 date-format: "D MMMM YYYY"
 lang: nl-nl
-fontsize: 13pt
+fontsize: 11pt
 ---
 
 {{< pagebreak >}}
@@ -353,7 +353,9 @@ Een lakehouse-platform bestaat dus uit afgebakende, uitwisselbare bouwstenen: id
 
 Dit hoofdstuk vertaalt de referentiearchitectuur uit @sec-lakehouse naar een voorgestelde invulling met Microsoft Fabric. Uitgangspunt hierbij is de lakehouse architectuur op Fabric zoals door Microsoft is beschreven.^[[Greenfield lakehouse on Microsoft Fabric](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric).]
 
+::: {.column-page-right}
 ![Greenfield lakehouse implementatie met daarin 1) Data Factory als orchestrator; 2) Gebruik van notebooks voor transformaties; 3) Real-time ingestie van streaming data; 4) Real-time analytics en 5) Publicatie en gebruik van data door verschillende afnemers. Tevens getoond (zonder nummer) zijn OneLake als de centrale dataopslag en Purview voor data lineage.](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/media/greenfield-lakehouse-fabric/greenfield-lakehouse-fabric.svg)
+:::
 
 In het onderstaande wordt achtereenvolgens beschreven hoe de Data Factory, Fabric notebooks, OneLake en publicatie van data kunnen worden ingericht. Real-time data ingestie en analyse zijn niet in scope en worden derhalve niet behandeld.
 
@@ -470,6 +472,10 @@ Microsoft Fabric OneLake biedt standaard data lineage functionaliteit.^[Microsof
 
 Het onderzoek en de experimenten hebben uitgewezen dat de gemeenten voldoende opties hebben om geleidelijk te bewegen naar een volledig soeverein dataplatform. Gegeven de mogelijkheden, schetsen wij een migratiepad in drie fasen. Dit pad is gericht op handelingsperspectieven en nadrukkelijk geen vastgesteld pad met vaste termijn en vaste beslismomenten. De migratie van fase 1 naar fase 2 zal met name voor het data team een grote impact hebben. Van fase 2 naar fase 3 is vooral een infrastructurele migratie. In het vorige hoofdstuk is beschreven hoe Microsoft Fabric zoveel als mogelijk leveranciersonafhankelijk ingericht kan worden. In dit hoofdstuk bespreken we de belangrijkste punten per migratiestap.
 
+::: {.column-page-right}
+![](images/migratie-matrix.png)
+:::
+
 ::: {.panel-tabset}
 
 ### Fase 1
@@ -560,4 +566,4 @@ SQL kan met name gebruikt worden aan het eind van de pipeline, dus bijvoorbeeld 
 
 Het gebruik van AI-agents voor het ontwikkelen van software heeft in 2026 een vlucht genomen. Er is inmiddels voldoende bewijs en ervaring dat AI-assisted coding effectief ingezet kan worden voor data engineering. Denk daarbij aan het schrijven van Python-, SQL- en orchestratiecode. Voor de bovengenoemde stack en open source componenten bestaan AI-agents die data engineers en BI-ontwikkelaars ondersteunen bij het ontwikkelen van datapipelines. Daarbij kunnen aanvullende security maatregelen worden genomen zodat de agents uitsluitend met code werken (en niet met de feitelijke data noch persoonsgegevens). Dit opent mogelijkheden om AI-assisted coding veilig in te zetten.
 
-De suggestie is om een pilot te starten, bijvoorbeeld in combinatie met een masterclass, om de ontwikkelsnelheid en codekwaliteit te verhogen.^[De presentatie van de [masterclass AI-assisted coding](https://www.tue.nl/en/education/professional-education/current-programs/eaisi-academy/programs-for-professionals/masterclasses-data-ai/ai-assisted-coding) is als aparte bijlage toegevoegd aan dit rapport.]
+De suggestie is om een pilot te starten, bijvoorbeeld in combinatie met een masterclass, om de ontwikkelsnelheid en codekwaliteit te verhogen.^[Zie bijvoorbeeld [masterclass AI-assisted coding](https://www.tue.nl/en/education/professional-education/current-programs/eaisi-academy/programs-for-professionals/masterclasses-data-ai/ai-assisted-coding) op de TU/e.]
